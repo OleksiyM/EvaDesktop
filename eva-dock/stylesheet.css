@@ -1,0 +1,60 @@
+/* EvaDock fallback styles (overridden by Eva-Dark / Eva-Light when active) */
+
+#eva-dock-box {
+  background-color: rgba(24, 25, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 6px 10px;
+  spacing: 6px;
+}
+
+.eva-dock-item {
+  padding: 5px;
+  border-radius: 10px;
+  transition-duration: 100ms;
+}
+
+.eva-dock-item:hover,
+.eva-dock-item:focus {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.eva-dock-item-box {
+  spacing: 3px;
+}
+
+.eva-dock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.eva-dock-dot-hidden {
+  width: 5px;
+  height: 5px;
+  background-color: transparent;
+}
+
+.eva-dock-dot-focused {
+  width: 14px;
+  height: 4px;
+  border-radius: 99px;
+  background-color: #af5cf7;
+}
+
+.eva-dock-sep {
+  width: 1px;
+  margin: 6px 4px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.eva-dock-tooltip {
+  background-color: #17171d;
+  color: #eceef2;
+  border: 1px solid #3c3f4e;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
