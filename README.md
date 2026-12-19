@@ -74,6 +74,33 @@ eva-theme reset
 
 > Примечание: уже открытые окна GTK4/GTK3 подхватывают новый CSS после перезапуска окна. Вновь установленное расширение GNOME Shell на Wayland подхватывается после выхода и повторного входа в сеанс.
 
+## Модульное расширение GNOME Shell (`eva-desktop@oleksiym.github.io`)
+
+Единое расширение с нулевым оверхедом для выключенных модулей (схема GSettings: `org.gnome.shell.extensions.eva-desktop`):
+
+- **`panelFlexRight`** *(вкл. по умолчанию)* — расширяет `_rightBox` верхней панели сверх 50%, когда `_centerBox` пустой
+- **`clockLeft`** *(вкл. по умолчанию)* — закрепляет часы (`dateMenu`) слева на позиции `0`
+- **`evaDock`** *(выкл. по умолчанию)* — ультралёгкий нижний auto-hide док (рывок к нижнему краю, избранные + запущенные + «Все приложения», клик / средний клик / `AppMenu`, ноль перерисовок и таймеров в скрытом состоянии, `0ms` в профиле `lite`)
+
+Открыть настройки:
+
+```bash
+gnome-extensions prefs eva-desktop@oleksiym.github.io
+```
+
+Переключение на `EvaDock` (например, на **Dell 3180**):
+
+```bash
+gnome-extensions disable dash-to-dock@micxgx.gmail.com
+# Затем включите «Enable EvaDock» в настройках расширения
+```
+
+Если раньше стоял отдельный `panel-flex-right@oleksiym.github.io`, отключите его после повторного входа в сеанс:
+
+```bash
+gnome-extensions disable panel-flex-right@oleksiym.github.io
+```
+
 ## Интерактивное превью
 
 ```bash
@@ -88,8 +115,7 @@ xdg-open ~/Applications/EvaDesktop/preview.html
 - `tokens.json` — единый источник правды (палитры Light/Dark, акценты, семантика, профили)
 - `preview.html` — автономная HTML-студия для визуального сравнения концепций
 - `install.sh` / `uninstall.sh` — идемпотентные скрипты установки в `~/Applications/EvaDesktop` и чистого отката
-- `extension/` *(планируется)* — единое модульное расширение GNOME Shell `eva-desktop@oleksiym.github.io` (`panelFlexRight`, `clockLeft`, `evaDock` + `prefs.js`)
-- `eva-dock/` — прототип лёгкого дока для **Dell 3180** (до миграции в `extension/`)
+- `extension/` — единое модульное расширение GNOME Shell `eva-desktop@oleksiym.github.io` (`extension.js`, `prefs.js`, `modules/`, `schemas/`, `stylesheet.css`)
 
 ## Палитра-источник
 

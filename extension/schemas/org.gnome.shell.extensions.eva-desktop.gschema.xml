@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.eva-desktop" path="/org/gnome/shell/extensions/eva-desktop/">
+    <key name="enable-panel-flex-right" type="b">
+      <default>true</default>
+      <summary>Enable flex expansion for the right top-bar box</summary>
+      <description>Allows the right top-bar box to expand beyond 50% when the center box is empty.</description>
+    </key>
+    <key name="enable-clock-left" type="b">
+      <default>true</default>
+      <summary>Pin the clock to the left side of the top bar</summary>
+      <description>Moves the date/clock menu into the left top-bar box at index 0.</description>
+    </key>
+    <key name="enable-eva-dock" type="b">
+      <default>false</default>
+      <summary>Enable the lightweight EvaDock</summary>
+      <description>Shows the minimal bottom auto-hide dock. Disable Dash to Dock first to avoid overlap.</description>
+    </key>
+    <key name="dock-icon-size" type="i">
+      <range min="28" max="64"/>
+      <default>44</default>
+      <summary>EvaDock icon size in pixels</summary>
+    </key>
+    <key name="dock-pressure-threshold" type="i">
+      <range min="40" max="250"/>
+      <default>100</default>
+      <summary>Bottom-edge pressure threshold to reveal EvaDock</summary>
+    </key>
+  </schema>
+</schemalist>

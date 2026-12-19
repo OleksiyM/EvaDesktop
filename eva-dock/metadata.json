@@ -1,7 +1,0 @@
-{
-  "uuid": "eva-dock@eva-desktop",
-  "name": "EvaDock",
-  "description": "Ultra-lightweight bottom auto-hide dock for EvaDesktop: pressure-to-show, favorites + running + Show Apps, zero redraws when hidden.",
-  "shell-version": ["46", "47", "48", "49", "50", "51"],
-  "version-name": "1.0.0"
-}

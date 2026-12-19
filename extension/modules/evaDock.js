@@ -1,4 +1,4 @@
-// EvaDock — Ultra-lightweight bottom auto-hide dock for EvaDesktop (GNOME 46–51)
+// EvaDockModule — Ultra-lightweight bottom auto-hide dock for EvaDesktop (GNOME 46–51)
 // Design goals:
 // - Bottom edge pressure-to-show (fast flick reveals dock; slow click near edge does not).
 // - Favorites + running non-favorite apps + Show Apps (9 dots).
@@ -12,16 +12,15 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
-import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as AppFavorites from 'resource:///org/gnome/shell/ui/appFavorites.js';
 import { AppMenu } from 'resource:///org/gnome/shell/ui/appMenu.js';
 import * as Layout from 'resource:///org/gnome/shell/ui/layout.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-const ICON_SIZE = 44;
+const DEFAULT_ICON_SIZE = 44;
+const DEFAULT_PRESSURE_THRESHOLD = 100;
 const BOTTOM_MARGIN = 10;
-const PRESSURE_THRESHOLD = 100;
 const PRESSURE_TIMEOUT_MS = 250;
 const POINTER_POLL_MS = 200;
 const ANIM_DURATION_MS = 120;
@@ -29,9 +28,9 @@ const EVA_STATE_PATH = GLib.build_filenamev([
     GLib.get_home_dir(), '.local', 'share', 'eva-desktop', 'state.json',
 ]);
 
-export default class EvaDockExtension extends Extension {
-    constructor(metadata) {
-        super(metadata);
+export class EvaDockModule {
+    constructor(settings) {
+        this._settings = settings;
         this._container = null;
         this._box = null;
         this._tooltip = null;
@@ -56,6 +55,24 @@ export default class EvaDockExtension extends Extension {
         this._signals.push([obj, id]);
     }
 
+    _iconSize() {
+        try {
+            const val = this._settings.get_int('dock-icon-size');
+            return Math.max(28, Math.min(64, val));
+        } catch {
+            return DEFAULT_ICON_SIZE;
+        }
+    }
+
+    _pressureThreshold() {
+        try {
+            const val = this._settings.get_int('dock-pressure-threshold');
+            return Math.max(40, Math.min(250, val));
+        } catch {
+            return DEFAULT_PRESSURE_THRESHOLD;
+        }
+    }
+
     _isLiteMode() {
         if (this._interfaceSettings && !this._interfaceSettings.get_boolean('enable-animations'))
             return true;
@@ -76,6 +93,9 @@ export default class EvaDockExtension extends Extension {
     }
 
     enable() {
+        if (this._container)
+            return;
+
         this._interfaceSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
         this._menuManager = new PopupMenu.PopupMenuManager(Main.uiGroup);
 
@@ -129,11 +149,19 @@ export default class EvaDockExtension extends Extension {
         this._connect(Main.overview, 'showing', () => this._hideDock());
         this._connect(Main.layoutManager, 'monitors-changed', () => this._setupTrigger());
 
+        if (this._settings) {
+            this._connect(this._settings, 'changed::dock-icon-size', () => this._markDirty());
+            this._connect(this._settings, 'changed::dock-pressure-threshold', () => this._setupTrigger());
+        }
+
         this._dirty = true;
         this._setupTrigger();
     }
 
     disable() {
+        if (!this._container)
+            return;
+
         this._cancelPoll();
         this._cancelRebuild();
         this._destroyActiveMenu();
@@ -201,6 +229,7 @@ export default class EvaDockExtension extends Extension {
         this._box.destroy_all_children();
         this._appButtons.clear();
 
+        const iconSize = this._iconSize();
         const favorites = AppFavorites.getAppFavorites().getFavorites();
         const favIds = new Set(favorites.map(a => a.get_id()));
         const runningExtras = Shell.AppSystem.get_default()
@@ -208,16 +237,16 @@ export default class EvaDockExtension extends Extension {
             .filter(a => a.state === Shell.AppState.RUNNING && !favIds.has(a.get_id()));
 
         for (const app of favorites)
-            this._box.add_child(this._createAppButton(app));
+            this._box.add_child(this._createAppButton(app, iconSize));
 
         if (runningExtras.length > 0) {
             this._box.add_child(this._createSeparator());
             for (const app of runningExtras)
-                this._box.add_child(this._createAppButton(app));
+                this._box.add_child(this._createAppButton(app, iconSize));
         }
 
         this._box.add_child(this._createSeparator());
-        this._box.add_child(this._createShowAppsButton());
+        this._box.add_child(this._createShowAppsButton(iconSize));
         this._updateFocusDots();
     }
 
@@ -225,7 +254,7 @@ export default class EvaDockExtension extends Extension {
         return new St.Widget({ style_class: 'eva-dock-sep', y_expand: true });
     }
 
-    _createAppButton(app) {
+    _createAppButton(app, iconSize) {
         const dot = new St.Widget({
             style_class: 'eva-dock-dot-hidden',
             x_align: Clutter.ActorAlign.CENTER,
@@ -237,7 +266,7 @@ export default class EvaDockExtension extends Extension {
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
         });
-        iconBox.add_child(app.create_icon_texture(ICON_SIZE));
+        iconBox.add_child(app.create_icon_texture(iconSize));
         iconBox.add_child(dot);
 
         const btn = new St.Button({
@@ -280,10 +309,10 @@ export default class EvaDockExtension extends Extension {
         return btn;
     }
 
-    _createShowAppsButton() {
+    _createShowAppsButton(iconSize) {
         const icon = new St.Icon({
             icon_name: 'view-app-grid-symbolic',
-            icon_size: Math.round(ICON_SIZE * 0.72),
+            icon_size: Math.round(iconSize * 0.72),
         });
         const spacerDot = new St.Widget({
             style_class: 'eva-dock-dot-hidden',
@@ -424,7 +453,7 @@ export default class EvaDockExtension extends Extension {
 
         try {
             this._pressureBarrier = new Layout.PressureBarrier(
-                PRESSURE_THRESHOLD,
+                this._pressureThreshold(),
                 PRESSURE_TIMEOUT_MS,
                 Shell.ActionMode.NORMAL,
             );

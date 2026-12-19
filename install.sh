@@ -132,6 +132,11 @@ eva_install() (
                     printf '   Could not enable %s right now. Log out and back in, then run:\n' "$uuid"
                     printf '     gnome-extensions enable %s\n' "$uuid"
                 fi
+                if gnome-extensions list --enabled 2>/dev/null | grep -qx 'panel-flex-right@oleksiym.github.io'; then
+                    printf 'ℹ️  Standalone panel-flex-right@oleksiym.github.io is currently enabled.\n'
+                    printf '   After re-login, disable it so %s takes over cleanly:\n' "$uuid"
+                    printf '     gnome-extensions disable panel-flex-right@oleksiym.github.io\n'
+                fi
             fi
         else
             printf '🧩 Bundled Shell extension not present in source tree yet — skipping.\n'
@@ -175,7 +180,8 @@ eva_install() (
         "$app_dir/eva-theme" apply "$selected_profile"
     fi
 
-    printf '\n%s\n' \
+    printf '\n'
+    printf '%s\n' \
         '✅ EvaDesktop installed.' \
         '   Status:    eva-theme status' \
         '   Switch:    eva-theme apply standard | eva-theme apply lite' \

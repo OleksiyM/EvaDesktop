@@ -1,0 +1,9 @@
+{
+  "uuid": "eva-desktop@oleksiym.github.io",
+  "name": "EvaDesktop",
+  "description": "Modular shell suite for EvaDesktop: right-panel flex expansion, clock-left pinning, and ultra-lightweight EvaDock.",
+  "url": "https://github.com/OleksiyM/EvaDesktop",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.eva-desktop",
+  "version-name": "0.1.0"
+}
