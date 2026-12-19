@@ -9,6 +9,9 @@ import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/
 const STATE_PATH = GLib.build_filenamev([
     GLib.get_home_dir(), '.local', 'share', 'eva-desktop', 'state.json',
 ]);
+const EVA_THEME_BIN = GLib.build_filenamev([
+    GLib.get_home_dir(), 'Applications', 'EvaDesktop', 'eva-theme',
+]);
 const PREVIEW_PATH = GLib.build_filenamev([
     GLib.get_home_dir(), 'Applications', 'EvaDesktop', 'preview.html',
 ]);
@@ -111,6 +114,7 @@ export default class EvaDesktopPreferences extends ExtensionPreferences {
             title: 'Theme & Preview',
         });
 
+        const studioAvailable = GLib.file_test(EVA_THEME_BIN, GLib.FileTest.IS_EXECUTABLE);
         const previewExists = GLib.file_test(PREVIEW_PATH, GLib.FileTest.EXISTS);
         const themeRow = new Adw.ActionRow({
             title: 'Active Theme',
@@ -118,17 +122,22 @@ export default class EvaDesktopPreferences extends ExtensionPreferences {
         });
 
         const previewButton = new Gtk.Button({
-            label: 'Open Preview',
+            label: studioAvailable ? 'Open Studio' : 'Open Preview',
             valign: Gtk.Align.CENTER,
-            sensitive: previewExists,
+            sensitive: studioAvailable || previewExists,
         });
         previewButton.connect('clicked', () => {
-            if (!GLib.file_test(PREVIEW_PATH, GLib.FileTest.EXISTS))
-                return;
             try {
-                Gio.Subprocess.new(['xdg-open', PREVIEW_PATH], Gio.SubprocessFlags.NONE);
+                if (GLib.file_test(EVA_THEME_BIN, GLib.FileTest.IS_EXECUTABLE)) {
+                    Gio.Subprocess.new(
+                        [EVA_THEME_BIN, 'studio', '--idle-timeout', '600'],
+                        Gio.SubprocessFlags.NONE,
+                    );
+                } else if (GLib.file_test(PREVIEW_PATH, GLib.FileTest.EXISTS)) {
+                    Gio.Subprocess.new(['xdg-open', PREVIEW_PATH], Gio.SubprocessFlags.NONE);
+                }
             } catch (err) {
-                console.error(`EvaDesktop prefs: failed to open preview: ${err}`);
+                console.error(`EvaDesktop prefs: failed to open studio/preview: ${err}`);
             }
         });
 

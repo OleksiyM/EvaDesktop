@@ -68,6 +68,9 @@ eva-theme sync-mode dark --reload
 # Проверить текущее состояние и файлы
 eva-theme status
 
+# Интерактивная студия с живым применением в системе
+eva-theme studio
+
 # Откат к заводской Adwaita
 eva-theme reset
 ```
@@ -101,11 +104,17 @@ gnome-extensions disable dash-to-dock@micxgx.gmail.com
 gnome-extensions disable panel-flex-right@oleksiym.github.io
 ```
 
-## Интерактивное превью
+## Интерактивная студия (`eva-theme studio`)
+
+Локальный сервер без внешних зависимостей (Python 3 stdlib, слушает только `127.0.0.1` с CSRF-токеном на сессию) поверх `preview.html`:
 
 ```bash
-xdg-open ~/Applications/EvaDesktop/preview.html
+eva-theme studio                              # случайный свободный порт + автооткрытие в браузере
+eva-theme studio --port 8765 --no-open        # фиксированный порт без автооткрытия
+eva-theme studio --idle-timeout 600           # автозавершение после 10 мин простоя
 ```
+
+Когда студия открыта через `eva-theme studio`, в шапке появляются кнопки **«Применить в системе»**, **«Откатить»** (с двойным подтверждением) и бейдж текущего состояния системы. При открытии напрямую (`xdg-open ~/Applications/EvaDesktop/preview.html`) превью остаётся полностью автономным.
 
 Горячая клавиша внутри превью: `Shift+T` переключает режимы **Ночь / День**.
 

@@ -216,6 +216,85 @@
     color: var(--c-green-hi);
   }
 
+  .studio-live-only { display: none !important; }
+  body.is-live .studio-live-only { display: inline-flex !important; }
+
+  .apply-btn {
+    border: 1px solid var(--accent-solid);
+    background: var(--accent-solid);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+    transition: filter var(--tr), background var(--tr), border-color var(--tr);
+    white-space: nowrap;
+  }
+  .apply-btn:hover { filter: brightness(1.08); }
+  .apply-btn:disabled { opacity: 0.65; cursor: wait; }
+  .apply-btn.applied {
+    border-color: var(--c-green);
+    background: var(--c-green);
+  }
+
+  .reset-btn {
+    border: 1px solid var(--studio-border);
+    background: var(--studio-btn);
+    color: var(--studio-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+    transition: background var(--tr), color var(--tr), border-color var(--tr);
+    white-space: nowrap;
+  }
+  .reset-btn:hover {
+    border-color: var(--c-red);
+    color: var(--c-red-hi);
+    background: rgba(234, 67, 53, 0.12);
+  }
+  .reset-btn.confirming {
+    border-color: var(--c-red);
+    color: #fff;
+    background: var(--c-red);
+  }
+  .reset-btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .live-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    max-width: 440px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bar);
+    color: var(--studio-text);
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .live-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .live-toast.error {
+    border-color: var(--c-red);
+    background: rgba(234, 67, 53, 0.18);
+    color: var(--studio-text);
+  }
+
   /* ───── Main Workspace ───── */
   .studio-main {
     max-width: 1520px;
@@ -1293,6 +1372,14 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
     <span>Скопировать выбор</span>
   </button>
+
+  <button class="apply-btn studio-live-only" id="applySystemBtn" type="button">
+    <span>Применить в системе</span>
+  </button>
+
+  <button class="reset-btn studio-live-only" id="resetSystemBtn" type="button" title="Откатить к заводской Adwaita">
+    <span>Откатить</span>
+  </button>
 </header>
 
 <main class="studio-main">
@@ -1302,6 +1389,7 @@
       <span class="meta-badge" id="badgeRadius">radius: 6px</span>
       <span class="meta-badge" id="badgePerf">perf: standard (120ms)</span>
       <span class="meta-badge" id="badgeSource">base: agy-dark-adwaita (#1c1c1f)</span>
+      <span class="meta-badge studio-live-only" id="badgeLiveState">live: проверка…</span>
     </div>
     <div>Переключение день/ночь: <span class="kbd">Shift</span>+<span class="kbd">T</span> · Кликни по батарее, чтобы открыть/скрыть Quick Settings</div>
   </div>
@@ -1803,7 +1891,7 @@
     perfBadge.textContent = isLite ? 'perf: lite (0ms · no shadow)' : 'perf: standard (120ms · shadows)';
     perfBadge.classList.toggle('perf-lite', isLite);
     document.getElementById('badgeSource').textContent = `base: ${p.source}`;
-    document.getElementById('termCmd').textContent = `eva-theme build --preset ${state.preset} --mode ${state.mode} --radius ${state.radius} --perf ${state.perf}`;
+    document.getElementById('termCmd').textContent = `eva-theme apply --preset ${state.preset} --accent ${state.accent} --radius ${state.radius} --perf ${state.perf}`;
     document.getElementById('termPerfLine').textContent = isLite
       ? 'lite profile: box-shadow: none · transitions: 0ms (Dell 3180 ready)'
       : 'standard profile: subtle shadows · transitions: 120ms';
@@ -2047,7 +2135,144 @@
   });
 
   applyTheme();
+
+  // Live Studio integration (active only when served by `eva-theme studio`)
+  const STUDIO_TOKEN = document.querySelector('meta[name="eva-studio-token"]')?.content || '';
+  if (STUDIO_TOKEN) {
+    document.body.classList.add('is-live');
+    const liveBadge = document.getElementById('badgeLiveState');
+    const applyBtn = document.getElementById('applySystemBtn');
+    const resetBtn = document.getElementById('resetSystemBtn');
+    const toastEl = document.getElementById('liveToast');
+    let toastTimer = null;
+    let resetTimer = null;
+    let resetArmed = false;
+
+    function showToast(msg, isError = false) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.toggle('error', isError);
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 4200);
+    }
+
+    function updateLiveBadge(active, mode) {
+      if (!liveBadge) return;
+      if (active && active.preset && active.accent !== undefined) {
+        liveBadge.textContent = `система: ${active.preset} · ${active.accent} · ${active.radius}px`;
+      } else {
+        liveBadge.textContent = 'система: Adwaita';
+      }
+      if (mode) liveBadge.title = `Режим системы: ${mode}`;
+    }
+
+    function disarmReset() {
+      resetArmed = false;
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+      if (resetBtn) {
+        resetBtn.classList.remove('confirming');
+        resetBtn.querySelector('span').textContent = 'Откатить';
+      }
+    }
+
+    fetch('/api/state', { cache: 'no-store' })
+      .then(res => res.json())
+      .then(data => {
+        if (!data || !data.ok) return;
+        if (data.mode === 'dark' || data.mode === 'light') {
+          state.mode = data.mode;
+        }
+        const a = data.active;
+        if (a && typeof a === 'object') {
+          if (a.preset && PRESETS[a.preset]) state.preset = a.preset;
+          if (a.accent && ACCENTS[a.accent]) state.accent = a.accent;
+          if ([0, 3, 6, 10].includes(Number(a.radius))) state.radius = Number(a.radius);
+          if (a.perf === 'standard' || a.perf === 'lite') state.perf = a.perf;
+        }
+        applyTheme();
+        updateLiveBadge(data.active, data.mode);
+      })
+      .catch(() => {
+        if (liveBadge) liveBadge.textContent = 'live: нет связи';
+      });
+
+    applyBtn.addEventListener('click', async () => {
+      disarmReset();
+      const label = applyBtn.querySelector('span');
+      applyBtn.disabled = true;
+      applyBtn.classList.remove('applied');
+      label.textContent = 'Применяю…';
+      try {
+        const res = await fetch('/api/apply', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Eva-Studio-Token': STUDIO_TOKEN,
+          },
+          body: JSON.stringify({
+            preset: state.preset,
+            accent: state.accent,
+            radius: Number(state.radius),
+            perf: state.perf,
+            mode: state.mode,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        updateLiveBadge(data.state, data.mode);
+        applyBtn.classList.add('applied');
+        label.textContent = 'Применено!';
+        showToast(`Применено в системе: ${PRESETS[state.preset].name} · ${state.accent} · ${state.radius}px (открытые GTK-окна подхватят CSS после перезапуска)`);
+        setTimeout(() => {
+          applyBtn.classList.remove('applied');
+          label.textContent = 'Применить в системе';
+        }, 1800);
+      } catch (err) {
+        label.textContent = 'Применить в системе';
+        showToast(`Ошибка применения: ${err.message}`, true);
+      } finally {
+        applyBtn.disabled = false;
+      }
+    });
+
+    resetBtn.addEventListener('click', async () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.classList.add('confirming');
+        resetBtn.querySelector('span').textContent = 'Точно откатить?';
+        resetTimer = setTimeout(disarmReset, 4000);
+        return;
+      }
+      disarmReset();
+      resetBtn.disabled = true;
+      try {
+        const res = await fetch('/api/reset', {
+          method: 'POST',
+          headers: { 'X-Eva-Studio-Token': STUDIO_TOKEN },
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        updateLiveBadge(null, data.mode);
+        showToast('Система откачена к заводской Adwaita');
+      } catch (err) {
+        showToast(`Ошибка отката: ${err.message}`, true);
+      } finally {
+        resetBtn.disabled = false;
+      }
+    });
+  }
 })();
 </script>
+<div class="live-toast" id="liveToast" role="status" aria-live="polite"></div>
 </body>
 </html>
