@@ -48,6 +48,7 @@ export class EvaDockModule {
         this._pollId = 0;
         this._rebuildId = 0;
         this._repositionId = 0;
+        this._menuDestroyId = 0;
         this._signals = [];
     }
 
@@ -418,29 +419,50 @@ export class EvaDockModule {
             favoritesSection: true,
             showSingleWindows: true,
         });
+        menu.actor.hide();
+        Main.uiGroup.add_child(menu.actor);
         menu.setApp(app);
         this._menuManager.addMenu(menu);
         this._activeMenu = menu;
         this._menuOpen = true;
 
         menu.connect('open-state-changed', (_m, isOpen) => {
+            if (this._activeMenu !== menu)
+                return;
             this._menuOpen = isOpen;
             if (!isOpen) {
-                this._destroyActiveMenu();
                 this._schedulePointerCheck();
+                this._cancelMenuDestroy();
+                this._menuDestroyId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                    this._menuDestroyId = 0;
+                    if (this._activeMenu === menu)
+                        this._destroyActiveMenu();
+                    return GLib.SOURCE_REMOVE;
+                });
             }
         });
 
-        menu.open(true);
+        menu.open(this._animDuration() > 0);
+    }
+
+    _cancelMenuDestroy() {
+        if (this._menuDestroyId) {
+            GLib.source_remove(this._menuDestroyId);
+            this._menuDestroyId = 0;
+        }
     }
 
     _destroyActiveMenu() {
+        this._cancelMenuDestroy();
         if (!this._activeMenu)
             return;
         const menu = this._activeMenu;
         this._activeMenu = null;
         this._menuOpen = false;
         this._menuManager?.removeMenu(menu);
+        const parent = menu.actor?.get_parent();
+        if (parent)
+            parent.remove_child(menu.actor);
         menu.destroy();
     }
 
