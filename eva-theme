@@ -1188,7 +1188,7 @@ def sync_mode(mode: str, force_reload: bool = False) -> None:
     gtk_theme = "adw-gtk3-dark" if mode == "dark" else "adw-gtk3"
     gsettings_set("org.gnome.desktop.interface", "gtk-theme", f"'{gtk_theme}'")
 
-    shell_theme = "Eva-Dark" if mode == "dark" else "Eva-Light"
+    shell_theme = "Eva-Dark"
     ut_ok, ut_dir = find_user_theme_schemadir()
     if ut_ok:
         if force_reload:

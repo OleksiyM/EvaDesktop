@@ -11,7 +11,7 @@
 
 - **GTK4 / Libadwaita** (`~/.config/gtk-4.0/gtk.css`) — нативный День/Ночь через `@media (prefers-color-scheme: dark)`
 - **GTK3** (`~/.config/gtk-3.0/gtk.css`, поверх `adw-gtk3` / `adw-gtk3-dark`)
-- **GNOME Shell** (`~/.local/share/themes/Eva-Dark` и `Eva-Light`), включая сплит-кнопки Quick Settings
+- **GNOME Shell** (`~/.local/share/themes/Eva-Dark` в обоих режимах, как в стоковой Fedora — чтобы не терялась читаемость иконок и расширений в верхней панели; `Eva-Light` также генерируется на диск для будущей опции), включая сплит-кнопки Quick Settings
 - **`omawrite`** (`~/.local/state/omarchy/current/theme/colors.toml`) — нативный hot-reload через `QFileSystemWatcher`
 - **`ptyxis`** (`~/.local/share/org.gnome.Ptyxis/palettes/eva.palette`) — двойная палитра `[Light]` / `[Dark]` на базе `agy-dark-*`
 - **`Eva-Icons`** (`~/.local/share/icons/Eva-Icons`, наследует `Adwaita,hicolor`) — 14 геометрических SVG-папок и мест, подстраивающихся под акцент, скругления и профиль
