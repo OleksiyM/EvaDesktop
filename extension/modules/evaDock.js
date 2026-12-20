@@ -47,6 +47,7 @@ export class EvaDockModule {
         this._menuOpen = false;
         this._pollId = 0;
         this._rebuildId = 0;
+        this._repositionId = 0;
         this._signals = [];
     }
 
@@ -133,6 +134,18 @@ export class EvaDockModule {
             return Clutter.EVENT_PROPAGATE;
         });
 
+        this._connect(this._container, 'notify::allocation', () => {
+            if (!this._shown)
+                return;
+            const monitor = Main.layoutManager.primaryMonitor;
+            if (!monitor || this._container.width <= 0)
+                return;
+            const x = Math.max(monitor.x, Math.round(monitor.x + (monitor.width - this._container.width) / 2));
+            const y = Math.round(monitor.y + monitor.height - this._container.height - BOTTOM_MARGIN);
+            if (Math.abs(this._container.x - x) > 1 || Math.abs(this._container.y - y) > 1)
+                this._scheduleReposition();
+        });
+
         const appSystem = Shell.AppSystem.get_default();
         const favorites = AppFavorites.getAppFavorites();
         const windowTracker = Shell.WindowTracker.get_default();
@@ -164,6 +177,7 @@ export class EvaDockModule {
 
         this._cancelPoll();
         this._cancelRebuild();
+        this._cancelReposition();
         this._destroyActiveMenu();
         this._teardownTrigger();
 
@@ -210,6 +224,7 @@ export class EvaDockModule {
             if (this._shown && this._dirty) {
                 this._rebuild();
                 this._positionDock();
+                this._scheduleReposition();
             }
             return GLib.SOURCE_REMOVE;
         });
@@ -219,6 +234,24 @@ export class EvaDockModule {
         if (this._rebuildId) {
             GLib.source_remove(this._rebuildId);
             this._rebuildId = 0;
+        }
+    }
+
+    _scheduleReposition() {
+        if (this._repositionId || !this._shown)
+            return;
+        this._repositionId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._repositionId = 0;
+            if (this._shown)
+                this._positionDock();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _cancelReposition() {
+        if (this._repositionId) {
+            GLib.source_remove(this._repositionId);
+            this._repositionId = 0;
         }
     }
 
@@ -274,6 +307,7 @@ export class EvaDockModule {
             reactive: true,
             can_focus: true,
             track_hover: true,
+            button_mask: St.ButtonMask.ONE | St.ButtonMask.TWO | St.ButtonMask.THREE,
             child: iconBox,
         });
 
@@ -284,25 +318,20 @@ export class EvaDockModule {
                 this._hideTooltip();
         });
 
-        btn.connect('button-release-event', (_actor, event) => {
-            const button = event.get_button();
+        btn.connect('clicked', (_actor, clickedButton) => {
             this._hideTooltip();
 
-            if (button === 3) {
+            if (clickedButton === 3) {
                 this._openAppMenu(btn, app);
-                return Clutter.EVENT_STOP;
+                return;
             }
-            if (button === 2) {
+            if (clickedButton === 2) {
                 app.open_new_window(-1);
                 this._hideDock();
-                return Clutter.EVENT_STOP;
+                return;
             }
-            if (button === 1) {
-                this._activateApp(app);
-                this._hideDock();
-                return Clutter.EVENT_STOP;
-            }
-            return Clutter.EVENT_PROPAGATE;
+            this._activateApp(app);
+            this._hideDock();
         });
 
         this._appButtons.set(app.get_id(), { app, dot, btn });
@@ -438,9 +467,11 @@ export class EvaDockModule {
         const monitor = Main.layoutManager.primaryMonitor;
         if (!monitor || !this._container)
             return;
+        this._container.ensure_style();
+        this._box?.ensure_style();
         const [, natW] = this._container.get_preferred_width(-1);
         const [, natH] = this._container.get_preferred_height(-1);
-        const x = Math.round(monitor.x + (monitor.width - natW) / 2);
+        const x = Math.max(monitor.x, Math.round(monitor.x + (monitor.width - natW) / 2));
         const y = Math.round(monitor.y + monitor.height - natH - BOTTOM_MARGIN);
         this._container.set_position(x, y);
     }
@@ -539,9 +570,10 @@ export class EvaDockModule {
         else
             this._updateFocusDots();
 
-        this._positionDock();
         this._container.remove_all_transitions();
         this._container.show();
+        this._positionDock();
+        this._scheduleReposition();
 
         const dur = this._animDuration();
         if (dur === 0) {
@@ -567,6 +599,7 @@ export class EvaDockModule {
         this._shown = false;
         this._cancelPoll();
         this._cancelRebuild();
+        this._cancelReposition();
         this._hideTooltip();
         this._destroyActiveMenu();
 
