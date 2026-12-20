@@ -521,8 +521,8 @@ def generate_shell_css(
 .switcher-list,
 .modal-dialog,
 #dash .dash-background,
-#eva-dock-box,
-.eva-dock-tooltip {
+#eva-dock-container #eva-dock-box,
+StLabel.eva-dock-tooltip {
   box-shadow: none;
   transition-duration: 0ms;
 }
@@ -534,7 +534,7 @@ def generate_shell_css(
 .modal-dialog .modal-dialog-button-box .modal-dialog-button,
 #dash .dash-item-container .overview-tile .overview-icon,
 #dash .dash-item-container .show-apps .overview-icon,
-.eva-dock-item {
+#eva-dock-container .eva-dock-item {
   transition-duration: 0ms;
 }
 """
@@ -816,36 +816,36 @@ def generate_shell_css(
 }}
 
 /* ── EvaDock ── */
-#eva-dock-box {{
+#eva-dock-container #eva-dock-box {{
   background-color: {dash_bg};
   border: 1px solid {pal["border"]};
   border-radius: {rad["win"]}px;
   box-shadow: {pop_shadow};
 }}
 
-.eva-dock-item {{
+#eva-dock-container .eva-dock-item {{
   border-radius: {rad["card"]}px;
   {btn_transition}
 }}
 
-.eva-dock-item:hover,
-.eva-dock-item:focus {{
+#eva-dock-container .eva-dock-item:hover,
+#eva-dock-container .eva-dock-item:focus {{
   background-color: {pal["surface"]};
 }}
 
-.eva-dock-dot {{
+#eva-dock-container .eva-dock-dot {{
   background-color: {pal["textMuted"]};
 }}
 
-.eva-dock-dot-focused {{
+#eva-dock-container .eva-dock-dot-focused {{
   background-color: {acc_main};
 }}
 
-.eva-dock-sep {{
+#eva-dock-container .eva-dock-sep {{
   background-color: {pal["borderSubtle"]};
 }}
 
-.eva-dock-tooltip {{
+StLabel.eva-dock-tooltip {{
   background-color: {pal["window"]};
   color: {pal["text"]};
   border: 1px solid {pal["border"]};

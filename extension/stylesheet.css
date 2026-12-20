@@ -40,7 +40,7 @@
   width: 14px;
   height: 4px;
   border-radius: 99px;
-  background-color: #af5cf7;
+  background-color: -st-accent-color;
 }
 
 .eva-dock-sep {
