@@ -1,137 +1,200 @@
-# EvaDesktop
+<p align="center">
+  <img src="assets/eva-desktop.svg" width="84" height="84" alt="EvaDesktop emblem">
+</p>
 
-Единая визуальная система и лёгкая модульная оболочка поверх **Fedora 44 + GNOME 50**, спроектированная с упором на ясность, скорость и комфортную работу на более скромном железе (включая **Dell 3180**).
+<h1 align="center">EvaDesktop for GNOME</h1>
 
-## Профили
+<p align="center">
+  A unified visual system, interactive theme studio, and lightweight modular shell suite for GNOME — built for clarity, consistency, and fast performance on any hardware.
+</p>
 
-- **`standard`** *(дефолт)*: `soft-eva` + акцент `violet` + скругления `10px` + `perf standard`
-- **`lite`** *(Dell 3180)*: `crisp-graphite` (`#1c1c1f`) + акцент `blue` + скругления `0px` + `perf lite` (ноль теней и переходов, чёткие 1px-границы)
+<p align="center">
+  <a href="https://oleksiym.github.io/EvaDesktop/">Website</a> ·
+  <a href="https://oleksiym.github.io/EvaDesktop/studio.html">Try Studio Online</a> ·
+  <a href="https://oleksiym.github.io/EvaDesktop/#gallery">Gallery</a> ·
+  <a href="https://github.com/OleksiyM/EvaDesktop/releases/latest">Latest Release</a>
+</p>
 
-## Что синхронизируется
+<p align="center">
+  <img src="https://img.shields.io/badge/GNOME-46%20–%2051-4285f4?style=flat-square" alt="GNOME 46–51">
+  <img src="https://img.shields.io/badge/dependencies-Python%203%20stdlib-af5cf7?style=flat-square" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/provenance-SLSA%20v1-24c1e0?style=flat-square" alt="SLSA v1 Provenance">
+  <img src="https://img.shields.io/badge/license-MIT-34a853?style=flat-square" alt="MIT License">
+</p>
 
-- **GTK4 / Libadwaita** (`~/.config/gtk-4.0/gtk.css`) — нативный День/Ночь через `@media (prefers-color-scheme: dark)`
-- **GTK3** (`~/.config/gtk-3.0/gtk.css`, поверх `adw-gtk3` / `adw-gtk3-dark`)
-- **GNOME Shell** (`~/.local/share/themes/Eva-Dark` в обоих режимах, как в стоковой Fedora — чтобы не терялась читаемость иконок и расширений в верхней панели; `Eva-Light` также генерируется на диск для будущей опции), включая сплит-кнопки Quick Settings
-- **`omawrite`** (`~/.local/state/omarchy/current/theme/colors.toml`) — нативный hot-reload через `QFileSystemWatcher`
-- **`ptyxis`** (`~/.local/share/org.gnome.Ptyxis/palettes/eva.palette`) — двойная палитра `[Light]` / `[Dark]` на базе `agy-dark-*`
-- **`Eva-Icons`** (`~/.local/share/icons/Eva-Icons`, наследует `Adwaita,hicolor`) — 14 геометрических SVG-папок и мест, подстраивающихся под акцент, скругления и профиль
-- **`nightthemeswitcher`** — автоматическое переключение `sync-mode light|dark` на рассвете/закате
+---
 
-## Установка и удаление
+## Highlights
 
-Системные пакеты (если ещё не установлены):
+- **7 curated palettes** — 3 Eva Originals (`soft-eva`, `crisp-graphite`, `obsidian-sharp`) + 4 OS references (`adwaita-modern`, `adwaita-classic`, `macos-dark`, `windows-11`), each with tuned Dark and Light surfaces.
+- **Concentric corner scale** — outer window radius (`0`, `5`, `8`, `10`, `12`, `15`, `20` px) automatically drives cards, controls, popovers, and SVG folder icons.
+- **2 performance profiles** — `standard` (soft shadows, smooth 120ms transitions) and `lite` (zero shadows, 0ms transitions, crisp 1px borders — ideal for older or low-power laptops).
+- **Safe system sync** — automatically backs up any pre-existing custom `gtk.css` to `.pre-eva.bak` before applying and restores it on `eva-theme reset` or uninstall.
+- **Interactive Studio (`eva-theme studio`)** — zero-dependency local web configurator with live apply, one-click **Copy CLI**, system target status inspection, and **EN / UK / RU** UI.
+- **Modular GNOME Shell extension** — toggleable `panelFlexRight`, `clockLeft`, and ultra-lightweight `EvaDock`, plus a unified **EN / UK / RU** language selector shared with Studio.
+- **Zero external runtime dependencies** — pure Python 3 stdlib, Bash, and native GJS/Libadwaita.
+
+## Install
+
+Optional system packages for full GNOME Shell and GTK3 theming (Fedora example):
 
 ```bash
 sudo dnf install gnome-shell-extension-user-theme adw-gtk3-theme
 ```
 
-Установка из репозитория в `~/Applications/EvaDesktop` (с симлинком `~/.local/bin/eva-theme`):
+### One-line install (signed release)
+
+Downloads the latest release archive, verifies **SHA-256**, and verifies **SLSA v1 build provenance** when `gh` is installed:
 
 ```bash
-# Интерактивный выбор стартового профиля
-bash ./install.sh
-
-# Неинтерактивный запуск
-bash ./install.sh --profile standard
-bash ./install.sh --profile lite
-bash ./install.sh --profile none            # только обновить runtime-файлы, не трогая текущую тему
-bash ./install.sh --skip-extension          # не устанавливать расширение GNOME Shell
+curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh | bash
 ```
 
-Переменные окружения для переопределения путей: `EVA_DESKTOP_APP_DIR`, `XDG_DATA_HOME`, `XDG_BIN_HOME`.
-
-Удаление и чистый откат к заводской Adwaita:
+To require cryptographic provenance verification strictly (fails if `gh` is missing or outdated):
 
 ```bash
-# Откатить тему, убрать расширение и runtime-файлы (кэши тем/иконок сохранятся)
-bash ~/Applications/EvaDesktop/uninstall.sh
-
-# Полное удаление вместе с кэшами и state.json
-bash ~/Applications/EvaDesktop/uninstall.sh --purge
+curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh | bash -s -- --require-provenance
 ```
 
-## Использование CLI (`eva-theme`)
+To install a specific release version:
 
 ```bash
-# Применить профиль
+curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh | bash -s -- --version v1.0.0
+```
+
+### Install from local checkout
+
+```bash
+bash ./install.sh                              # interactive profile choice
+bash ./install.sh --profile standard           # non-interactive standard profile
+bash ./install.sh --profile lite               # non-interactive lite profile
+bash ./install.sh --profile none               # deploy runtime only, leave current theme unchanged
+bash ./install.sh --skip-extension             # skip GNOME Shell extension
+```
+
+Environment overrides: `EVA_DESKTOP_APP_DIR` (default `~/Applications/EvaDesktop`), `XDG_DATA_HOME`, `XDG_BIN_HOME`.
+
+### Uninstall
+
+```bash
+bash ~/Applications/EvaDesktop/uninstall.sh           # revert theme, remove app/extension/launcher (keep caches)
+bash ~/Applications/EvaDesktop/uninstall.sh --purge   # also delete generated theme/icon caches and state
+```
+
+## Palettes & Profiles
+
+| Preset (`--preset`) | Group | Dark Window | Light Window | Default Radius | Default Accent |
+| --- | --- | --- | --- | --- | --- |
+| `soft-eva` | Eva Original | `#1b1c22` | `#faf9fc` | `12px` | `violet` |
+| `crisp-graphite` | Eva Original | `#1c1c1f` | `#f8f9fb` | `8px` | `blue` |
+| `obsidian-sharp` | Eva Original | `#141414` | `#ffffff` | `5px` | `cyan` |
+| `adwaita-modern` | OS Reference | `#222226` | `#fafafb` | `15px` | `blue` |
+| `adwaita-classic` | OS Reference | `#242424` | `#fafafa` | `12px` | `blue` |
+| `macos-dark` | OS Reference | `#1e1e1e` | `#ffffff` | `20px` | `blue` |
+| `windows-11` | OS Reference | `#202020` | `#f3f3f3` | `8px` | `blue` |
+
+Built-in profiles:
+- **`standard`** *(default)* — `soft-eva`, `violet`, `12px`, `perf standard`
+- **`lite`** — `crisp-graphite`, `blue`, `0px`, `perf lite`
+
+Available accents: `blue`, `violet`, `cyan`, `emerald`.
+Window radius scale (`--radius`): `0`, `5`, `8`, `10`, `12`, `15`, `20` px.
+
+## What Gets Synchronized
+
+EvaDesktop does not ask you to toggle individual targets — instead, it applies a cohesive look everywhere and clearly shows the live status of every layer inside Studio's **What changes** popover:
+
+| Layer | Path / Schema | Behavior |
+| --- | --- | --- |
+| GTK4 / Libadwaita | `~/.config/gtk-4.0/gtk.css` | Native Light/Dark via `prefers-color-scheme`; custom files backed up to `.pre-eva.bak` |
+| GTK3 | `~/.config/gtk-3.0/gtk.css` | Paired with `adw-gtk3` / `adw-gtk3-dark`; custom files backed up to `.pre-eva.bak` |
+| GNOME Shell | `~/.local/share/themes/Eva-Dark` | Kept dark in both modes for crisp panel/icon legibility (`Eva-Light` also cached) |
+| Ptyxis terminal | `~/.local/share/org.gnome.Ptyxis/palettes/eva.palette` | Dual `[Light]` / `[Dark]` palette; skipped if no default profile exists |
+| `omawrite` *(optional)* | `~/.local/state/omarchy/current/theme/colors.toml` | Written only if installed or its state directory already exists |
+| `Eva-Icons` | `~/.local/share/icons/Eva-Icons` | 14 geometric SVG folders inheriting `Adwaita,hicolor` |
+| Night Theme Switcher | `org.gnome.shell.extensions.nightthemeswitcher.commands` | Auto-syncs sunrise/sunset when installed |
+
+> Open GTK4/GTK3 windows pick up updated CSS after restarting the window. Newly installed GNOME Shell extensions are loaded after logging out and back in on Wayland.
+
+## Interactive Studio
+
+Launch **EvaDesktop Studio** from the GNOME App Grid or via CLI:
+
+```bash
+eva-theme studio                              # random free port + auto-open browser
+eva-theme studio --port 8765 --no-open        # fixed port, no browser launch
+eva-theme studio --idle-timeout 600           # auto-exit after 10 minutes idle
+```
+
+- Switches live between all 7 palettes, window radii, accents, performance profiles, and **Dark / Light** (`Shift+T`).
+- Supports **EN / UK / RU** UI synced with the extension's GSettings key (`org.gnome.shell.extensions.eva-desktop language`).
+- Includes a one-click **Copy CLI** button so you can save or share any custom combination cleanly.
+- You can also preview it without installing anything at **[oleksiym.github.io/EvaDesktop/studio.html](https://oleksiym.github.io/EvaDesktop/studio.html)**.
+
+## CLI Usage (`eva-theme`)
+
+```bash
 eva-theme apply standard
 eva-theme apply lite
 
-# Свободный микс параметров
-eva-theme apply --preset obsidian-sharp --accent cyan --radius 3 --perf standard
-eva-theme apply --preset crisp-graphite --accent emerald --radius 6
+# Custom mix
+eva-theme apply --preset macos-dark --accent blue --radius 12 --perf lite
+eva-theme apply --preset obsidian-sharp --accent cyan --radius 5 --perf standard
 
-# Синхронизировать только режим День / Ночь
+# Sync mode / inspect / reset
 eva-theme sync-mode light
 eva-theme sync-mode dark --reload
-
-# Проверить текущее состояние и файлы
 eva-theme status
-
-# Интерактивная студия с живым применением в системе
-eva-theme studio
-
-# Откат к заводской Adwaita
 eva-theme reset
+eva-theme --version
 ```
 
-> Примечание: уже открытые окна GTK4/GTK3 подхватывают новый CSS после перезапуска окна. Вновь установленное расширение GNOME Shell на Wayland подхватывается после выхода и повторного входа в сеанс.
+## Modular GNOME Shell Extension
 
-## Модульное расширение GNOME Shell (`eva-desktop@oleksiym.github.io`)
+Extension UUID: `eva-desktop@oleksiym.github.io` (GSettings schema: `org.gnome.shell.extensions.eva-desktop`).
 
-Единое расширение с нулевым оверхедом для выключенных модулей (схема GSettings: `org.gnome.shell.extensions.eva-desktop`):
+- **Interface Language** (`Auto`, `English`, `Українська`, `Русский`) — shared single point of switching for Preferences and Studio.
+- **Flex Right Panel** *(on by default)* — expands `_rightBox` beyond 50% when `_centerBox` is empty.
+- **Clock on Left** *(on by default)* — pins `dateMenu` to the left panel box at index `0`.
+- **EvaDock** *(off by default)* — ultra-lightweight bottom auto-hide dock with zero redraws or timers while hidden. Disable Dash to Dock first if you switch to `EvaDock`.
 
-- **`panelFlexRight`** *(вкл. по умолчанию)* — расширяет `_rightBox` верхней панели сверх 50%, когда `_centerBox` пустой
-- **`clockLeft`** *(вкл. по умолчанию)* — закрепляет часы (`dateMenu`) слева на позиции `0`
-- **`evaDock`** *(выкл. по умолчанию)* — ультралёгкий нижний auto-hide док (рывок к нижнему краю, избранные + запущенные + «Все приложения», клик / средний клик / `AppMenu`, ноль перерисовок и таймеров в скрытом состоянии, `0ms` в профиле `lite`)
-
-Открыть настройки:
+Open settings:
 
 ```bash
 gnome-extensions prefs eva-desktop@oleksiym.github.io
 ```
 
-Переключение на `EvaDock` (например, на **Dell 3180**):
+## Screenshots & Gallery
+
+Screenshots across form factors (compact/lite laptop, 1080p laptop, 4K display, Studio, and Preferences) are hosted on the [GitHub Pages gallery](https://oleksiym.github.io/EvaDesktop/#gallery).
+
+<!-- Enable once screenshots are placed under site/assets/gallery/:
+![Soft Eva Dark — 1080p Laptop](site/assets/gallery/laptop-standard-dark.png)
+![macOS + Lite + EvaDock — Compact Laptop](site/assets/gallery/compact-lite.png)
+![EvaDesktop Studio](site/assets/gallery/studio.png)
+![Extension Preferences](site/assets/gallery/prefs.png)
+-->
+
+## Verification & Security
+
+Release archives are built deterministically in GitHub Actions and include `SHA256SUMS` plus Sigstore SLSA v1 provenance bundles (`.sigstore.json`).
+
+To verify a downloaded archive manually:
 
 ```bash
-gnome-extensions disable dash-to-dock@micxgx.gmail.com
-# Затем включите «Enable EvaDock» в настройках расширения
+sha256sum --check SHA256SUMS
+gh attestation verify eva-desktop-1.0.0.tar.gz \
+  --bundle eva-desktop-1.0.0.tar.gz.sigstore.json \
+  --repo OleksiyM/EvaDesktop \
+  --signer-workflow OleksiyM/EvaDesktop/.github/workflows/release.yml \
+  --source-ref refs/tags/v1.0.0 \
+  --cert-oidc-issuer https://token.actions.githubusercontent.com \
+  --deny-self-hosted-runners \
+  --predicate-type https://slsa.dev/provenance/v1
 ```
 
-Если раньше стоял отдельный `panel-flex-right@oleksiym.github.io`, отключите его после повторного входа в сеанс:
+See [SECURITY.md](SECURITY.md) for the security and privacy model.
 
-```bash
-gnome-extensions disable panel-flex-right@oleksiym.github.io
-```
-
-## Интерактивная студия (`eva-theme studio`)
-
-Локальный сервер без внешних зависимостей (Python 3 stdlib, слушает только `127.0.0.1` с CSRF-токеном на сессию) поверх `preview.html`:
-
-```bash
-eva-theme studio                              # случайный свободный порт + автооткрытие в браузере
-eva-theme studio --port 8765 --no-open        # фиксированный порт без автооткрытия
-eva-theme studio --idle-timeout 600           # автозавершение после 10 мин простоя
-```
-
-Когда студия открыта через `eva-theme studio`, в шапке появляются кнопки **«Применить в системе»**, **«Откатить»** (с двойным подтверждением) и бейдж текущего состояния системы. При открытии напрямую (`xdg-open ~/Applications/EvaDesktop/preview.html`) превью остаётся полностью автономным.
-
-Горячая клавиша внутри превью: `Shift+T` переключает режимы **Ночь / День**.
-
-## Структура репозитория
-
-- `eva-theme` — генератор и переключатель тем без внешних зависимостей (Python 3 stdlib)
-- `tokens.json` — единый источник правды (палитры Light/Dark, акценты, семантика, профили)
-- `preview.html` — автономная HTML-студия для визуального сравнения концепций
-- `install.sh` / `uninstall.sh` — идемпотентные скрипты установки в `~/Applications/EvaDesktop` и чистого отката
-- `extension/` — единое модульное расширение GNOME Shell `eva-desktop@oleksiym.github.io` (`extension.js`, `prefs.js`, `modules/`, `schemas/`, `stylesheet.css`)
-
-## Палитра-источник
-
-За основу палитр взяты темы Ghostty, вдохновлённые темой терминала `agy`:
-- `~/.config/ghostty/themes/agy-dark-adwaita` (`#1c1c1f`)
-- `~/.config/ghostty/themes/agy-dark-cursor` (`#141414`)
-
-## Лицензия
+## License
 
 [MIT](LICENSE)

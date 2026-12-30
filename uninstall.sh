@@ -5,8 +5,8 @@ eva_uninstall() (
     set -euo pipefail
     fail() { printf 'Uninstall failed: %s\n' "$*" >&2; exit 1; }
 
+    app_id="io.github.OleksiyM.EvaDesktop.Studio"
     uuid="eva-desktop@oleksiym.github.io"
-    legacy_dock_uuid="eva-dock@eva-desktop"
     app_dir="${EVA_DESKTOP_APP_DIR:-$HOME/Applications/EvaDesktop}"
     data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
     bin_dir="${XDG_BIN_HOME:-$HOME/.local/bin}"
@@ -52,16 +52,25 @@ eva_uninstall() (
         printf 'ℹ️  eva-theme not found; skipping theme reset.\n'
     fi
 
-    # Step B — Disable and remove GNOME Shell extensions.
-    printf '🧩 Removing GNOME Shell extensions…\n'
-    for ext in "$uuid" "$legacy_dock_uuid"; do
-        if command -v gnome-extensions >/dev/null 2>&1; then
-            gnome-extensions disable "$ext" 2>/dev/null || true
-        fi
-        rm -rf -- "$data_dir/gnome-shell/extensions/$ext"
-    done
+    # Step B — Disable and remove GNOME Shell extension.
+    printf '🧩 Removing GNOME Shell extension…\n'
+    if command -v gnome-extensions >/dev/null 2>&1; then
+        gnome-extensions disable "$uuid" 2>/dev/null || true
+    fi
+    rm -rf -- "$data_dir/gnome-shell/extensions/$uuid"
 
-    # Step C — Remove CLI symlink and installed runtime files.
+    # Step C — Remove desktop launcher and icon.
+    printf '🖥️  Removing desktop launcher and icon…\n'
+    rm -f -- "$data_dir/applications/$app_id.desktop"
+    rm -f -- "$data_dir/icons/hicolor/scalable/apps/$app_id.svg"
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database "$data_dir/applications" 2>/dev/null || true
+    fi
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t "$data_dir/icons/hicolor" 2>/dev/null || true
+    fi
+
+    # Step D — Remove CLI symlink and installed runtime files.
     printf '🗑️  Removing CLI link and runtime files…\n'
     if [[ -L "$bin_dir/eva-theme" ]]; then
         link_target="$(readlink "$bin_dir/eva-theme" || true)"
@@ -73,13 +82,13 @@ eva_uninstall() (
         fi
     fi
 
-    for file in eva-theme tokens.json preview.html README.md LICENSE uninstall.sh; do
+    for file in eva-theme tokens.json preview.html README.md LICENSE CHANGELOG.md SECURITY.md uninstall.sh; do
         rm -f -- "$app_dir/$file"
     done
-    rm -rf -- "$app_dir/__pycache__"
+    rm -rf -- "$app_dir/assets" "$app_dir/data" "$app_dir/__pycache__"
     rmdir -- "$app_dir" 2>/dev/null || true
 
-    # Step D — Optional purge of cached themes/icons/state.
+    # Step E — Optional purge of cached themes/icons/state.
     if [[ "$purge" == yes ]]; then
         printf '⚠️  Purging generated themes, icons, and state…\n'
         rm -rf -- \

@@ -26,5 +26,16 @@
       <default>100</default>
       <summary>Bottom-edge pressure threshold to reveal EvaDock</summary>
     </key>
+    <key name="language" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="en"/>
+        <choice value="uk"/>
+        <choice value="ru"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Interface language</summary>
+      <description>Language for EvaDesktop preferences and Studio UI (auto, en, uk, or ru).</description>
+    </key>
   </schema>
 </schemalist>

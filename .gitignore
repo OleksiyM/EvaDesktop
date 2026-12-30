@@ -4,3 +4,5 @@ __pycache__/
 extension/schemas/gschemas.compiled
 .env
 *.swp
+.private/
+dist/

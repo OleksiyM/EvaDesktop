@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvaDesktop for GNOME — Unified Themes, Studio &amp; Modular Shell</title>
+  <meta name="description" content="A unified visual system, interactive theme studio, and lightweight modular shell suite for GNOME. 7 palettes, concentric corner radii, Standard/Lite performance profiles, and automatic safety backups.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oleksiym.github.io/EvaDesktop/">
+  <meta property="og:title" content="EvaDesktop for GNOME">
+  <meta property="og:description" content="7 curated palettes, concentric radii, Standard & Lite profiles, interactive browser Studio, and signed zero-dependency install.">
+  <meta property="og:image" content="https://oleksiym.github.io/EvaDesktop/assets/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <img src="assets/icon.svg" width="30" height="30" alt="">
+      <span>EvaDesktop</span>
+      <span class="version-badge" data-version-slot hidden></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#install">Install</a>
+      <a href="studio.html">Studio Demo</a>
+      <a href="https://github.com/OleksiyM/EvaDesktop" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GTK4 · Libadwaita · GNOME Shell · Zero Dependencies</p>
+        <h1>One visual system.<br><span class="gradient-text">Fast on every screen.</span></h1>
+        <p class="lead">
+          EvaDesktop brings <strong>7 cohesive palettes</strong>, concentric window corner radii, and an ultra-lightweight <strong>Lite</strong> performance profile across GTK4, GTK3, GNOME Shell, Ptyxis, and folder icons — backed by an interactive Studio and automatic config backups.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Install in One Line</a>
+          <a class="btn btn-ghost" href="studio.html">Try Studio in Browser</a>
+        </div>
+
+        <ul class="hero-specs" aria-label="Highlights">
+          <li>7 Palettes</li>
+          <li>Concentric Radii</li>
+          <li>Lite Profile (0ms)</li>
+          <li>EN / UK / RU App</li>
+          <li>SLSA Signed</li>
+        </ul>
+      </div>
+
+      <div class="hero-preview">
+        <div class="mini-card" id="miniPreview">
+          <div class="mini-topbar">
+            <div class="mini-dots"><span></span><span></span><span></span></div>
+            <span class="mini-label" id="miniLabel">Soft Eva · 12px · Violet</span>
+          </div>
+          <div class="mini-stage">
+            <div class="mini-sidebar">
+              <div class="mini-nav active">Applications</div>
+              <div class="mini-nav">Documents</div>
+              <div class="mini-nav">Downloads</div>
+            </div>
+            <div class="mini-body">
+              <div class="mini-folders">
+                <span class="mini-folder"></span>
+                <span class="mini-folder"></span>
+                <span class="mini-folder"></span>
+              </div>
+              <div class="mini-term">eva-theme apply --preset soft-eva --accent violet --radius 12</div>
+            </div>
+          </div>
+          <div class="mini-swatches" role="tablist" aria-label="Preview palette">
+            <button type="button" class="sw-btn active" data-palette="soft-eva">Soft Eva</button>
+            <button type="button" class="sw-btn" data-palette="crisp-graphite">Graphite</button>
+            <button type="button" class="sw-btn" data-palette="obsidian-sharp">Obsidian</button>
+            <button type="button" class="sw-btn" data-palette="macos-dark">macOS</button>
+            <button type="button" class="sw-btn" data-palette="windows-11">Win 11</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <p class="eyebrow">Engineered for Daily Use</p>
+        <h2>Clean aesthetics without fragile hacks.</h2>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card">
+          <h3>7 Palettes &amp; Concentric Radii</h3>
+          <p>Switch between 3 Eva Originals and 4 OS references (Adwaita Modern, Adwaita Classic, macOS, Windows 11). One outer radius (<code>0–20px</code>) scales every inner card, control, popover, and folder icon.</p>
+        </article>
+        <article class="card">
+          <h3>Standard &amp; Lite Profiles</h3>
+          <p>Use <strong>Standard</strong> for soft shadows and smooth 120ms transitions, or switch to <strong>Lite</strong> for zero shadows, 0ms transitions, and crisp 1px borders on low-spec hardware.</p>
+        </article>
+        <article class="card">
+          <h3>Safe Sync &amp; Auto-Backup</h3>
+          <p>Pre-existing custom <code>gtk-4.0/gtk.css</code> and <code>gtk-3.0/gtk.css</code> files are saved to <code>.pre-eva.bak</code> and restored automatically on <code>eva-theme reset</code>. Optional apps are skipped cleanly.</p>
+        </article>
+        <article class="card">
+          <h3>Modular GNOME Extension</h3>
+          <p>Zero-overhead toggles for <code>panelFlexRight</code>, <code>clockLeft</code>, and the minimal auto-hide <code>EvaDock</code> (zero timers or redraws while hidden).</p>
+        </article>
+        <article class="card">
+          <h3>EN / UK / RU Inside the App</h3>
+          <p>Extension preferences and Studio share a single GSettings language key (<code>Auto</code>, <code>English</code>, <code>Українська</code>, <code>Русский</code>) with live switching.</p>
+        </article>
+        <article class="card">
+          <h3>Interactive Studio + Copy CLI</h3>
+          <p>Preview everything live, inspect exact system target paths, apply with CSRF-protected loopback calls, or copy the exact <code>eva-theme apply</code> command for your dotfiles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <p class="eyebrow">Across Form Factors</p>
+        <h2>Compact laptops, 1080p workhorses, and 4K desks.</h2>
+        <p class="section-sub">Screenshots load straight from <code>site/assets/gallery/</code>. Click any loaded screenshot to inspect full size.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter gallery">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="compact">Compact / Lite</button>
+        <button type="button" class="filter-btn" data-filter="laptop">1080p Laptop</button>
+        <button type="button" class="filter-btn" data-filter="4k">4K Display</button>
+        <button type="button" class="filter-btn" data-filter="tools">Studio &amp; Prefs</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <figure class="gal-item" data-cat="laptop">
+          <div class="gal-frame">
+            <img src="assets/gallery/laptop-standard-dark.png" alt="Soft Eva Dark on 1080p laptop" loading="lazy">
+            <div class="gal-placeholder"><span>laptop-standard-dark.png</span><small>Soft Eva · Dark · 12px · 1080p Laptop</small></div>
+          </div>
+          <figcaption>1080p Laptop — Soft Eva Dark</figcaption>
+        </figure>
+
+        <figure class="gal-item" data-cat="laptop">
+          <div class="gal-frame">
+            <img src="assets/gallery/laptop-standard-light.png" alt="Soft Eva Light on 1080p laptop" loading="lazy">
+            <div class="gal-placeholder"><span>laptop-standard-light.png</span><small>Soft Eva · Light · 12px · 1080p Laptop</small></div>
+          </div>
+          <figcaption>1080p Laptop — Soft Eva Light</figcaption>
+        </figure>
+
+        <figure class="gal-item" data-cat="compact">
+          <div class="gal-frame">
+            <img src="assets/gallery/compact-lite.png" alt="macOS palette with Lite profile and EvaDock on compact laptop" loading="lazy">
+            <div class="gal-placeholder"><span>compact-lite.png</span><small>macOS + Lite + EvaDock · Compact Screen</small></div>
+          </div>
+          <figcaption>Compact Screen — macOS + Lite + EvaDock</figcaption>
+        </figure>
+
+        <figure class="gal-item" data-cat="4k">
+          <div class="gal-frame">
+            <img src="assets/gallery/4k-showcase.png" alt="EvaDesktop on 4K display" loading="lazy">
+            <div class="gal-placeholder"><span>4k-showcase.png</span><small>Multi-window 4K Showcase</small></div>
+          </div>
+          <figcaption>4K Display — Multi-window Showcase</figcaption>
+        </figure>
+
+        <figure class="gal-item" data-cat="tools">
+          <div class="gal-frame">
+            <img src="assets/gallery/studio.png" alt="EvaDesktop Studio interactive configurator" loading="lazy">
+            <div class="gal-placeholder"><span>studio.png</span><small>EvaDesktop Studio · Live Configurator</small></div>
+          </div>
+          <figcaption>EvaDesktop Studio — Live Configurator</figcaption>
+        </figure>
+
+        <figure class="gal-item" data-cat="tools">
+          <div class="gal-frame">
+            <img src="assets/gallery/prefs.png" alt="EvaDesktop GNOME Shell extension preferences" loading="lazy">
+            <div class="gal-placeholder"><span>prefs.png</span><small>Extension Preferences · EN / UK / RU</small></div>
+          </div>
+          <figcaption>Extension Preferences — Modules &amp; Language</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="section-head">
+        <p class="eyebrow">Verified Distribution</p>
+        <h2>Install in one command. No sudo required.</h2>
+      </div>
+
+      <div class="install-box">
+        <div class="install-tabs" role="tablist">
+          <button type="button" class="itab active" data-cmd="standard">Standard (SHA-256 + auto SLSA)</button>
+          <button type="button" class="itab" data-cmd="strict">Strict Provenance (--require-provenance)</button>
+        </div>
+        <div class="cmd-row">
+          <code id="installCmd">curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh | bash</code>
+          <button type="button" class="copy-pill" id="copyInstallBtn">Copy</button>
+        </div>
+        <p class="install-note">
+          Installs into <code>~/Applications/EvaDesktop</code>, links <code>~/.local/bin/eva-theme</code>, adds <strong>EvaDesktop Studio</strong> to your GNOME App Grid, and installs the modular Shell extension.
+          To remove cleanly: <code>bash ~/Applications/EvaDesktop/uninstall.sh [--purge]</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>EvaDesktop for GNOME · MIT License</span>
+    <span>
+      <a href="studio.html">Studio Demo</a> ·
+      <a href="https://github.com/OleksiyM/EvaDesktop" target="_blank" rel="noopener">Repository</a> ·
+      <a href="https://github.com/OleksiyM/EvaDesktop/releases" target="_blank" rel="noopener">Releases</a> ·
+      <a href="https://github.com/OleksiyM/EvaDesktop/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+    </span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <img id="lbImg" alt="">
+    <p id="lbCaption"></p>
+  </div>
+</body>
+</html>

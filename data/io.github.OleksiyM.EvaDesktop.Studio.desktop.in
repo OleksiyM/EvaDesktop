@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=EvaDesktop Studio
+Comment=Interactive theme configurator and live preview for GNOME
+Exec=eva-theme studio --idle-timeout 600
+Icon=io.github.OleksiyM.EvaDesktop.Studio
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
+Keywords=theme;gnome;gtk;libadwaita;colors;palette;eva;
+StartupNotify=false

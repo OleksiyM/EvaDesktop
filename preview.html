@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EvaDesktop — Интерактивное превью тем (GNOME 50 / Fedora 44)</title>
+<title>EvaDesktop Studio — Interactive Theme Configurator for GNOME</title>
 <style>
   :root {
     --font-ui: 'Adwaita Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -57,19 +57,14 @@
     --r-window: 8px;
     --r-card: 6px;
     --r-control: 5px;
+    --r-pop: 10px;
     --r-pill: 999px;
-    --r-folder: 3;
-    --pad-win: 14px;
-    --gap-grid: 12px;
 
     /* Performance profile */
     --shadow-win: 0 18px 44px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
     --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.46), 0 0 0 1px var(--border);
     --shadow-dock: 0 10px 28px rgba(0, 0, 0, 0.38);
     --tr: 120ms cubic-bezier(0.2, 0, 0, 1);
-    --border-w: 1px;
-    --panel-blur: blur(12px);
-    --panel-alpha: 0.90;
   }
 
   * { box-sizing: border-box; }
@@ -85,14 +80,14 @@
 
   button, input { font-family: inherit; }
 
-  /* ───── Sticky Studio Controls Bar ───── */
+  /* ───── Sticky Top Header ───── */
   .studio-bar {
     position: sticky;
     top: 0;
     z-index: 100;
     background: var(--studio-bar);
     border-bottom: 1px solid var(--studio-border);
-    padding: 10px 16px;
+    padding: 10px 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -102,49 +97,41 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-right: 4px;
+    gap: 9px;
+    margin-right: 6px;
   }
   .brand-mark {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
     background: linear-gradient(135deg, var(--c-blue), var(--c-violet));
     display: grid;
     place-items: center;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 13px;
     color: #fff;
     letter-spacing: -0.03em;
   }
   .brand-title {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    line-height: 1.1;
+    line-height: 1.15;
   }
   .brand-sub {
     font-size: 10.5px;
     color: var(--studio-muted);
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   .ctrl-group {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: var(--studio-bg);
     border: 1px solid var(--studio-border);
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 3px;
-  }
-  .ctrl-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--studio-muted);
-    padding: 0 6px 0 5px;
-    user-select: none;
   }
   .seg-btn {
     border: none;
@@ -152,7 +139,7 @@
     color: var(--studio-muted);
     font-size: 12px;
     font-weight: 500;
-    padding: 5px 9px;
+    padding: 5px 10px;
     border-radius: 5px;
     cursor: pointer;
     transition: background var(--tr), color var(--tr);
@@ -168,27 +155,6 @@
     box-shadow: inset 0 0 0 1px var(--accent);
   }
 
-  .accent-dots {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 6px;
-  }
-  .accent-dot {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    cursor: pointer;
-    padding: 0;
-    transition: transform var(--tr), border-color var(--tr);
-  }
-  .accent-dot:hover { transform: scale(1.12); }
-  .accent-dot.active {
-    border-color: var(--studio-text);
-    transform: scale(1.12);
-  }
-
   .spacer { flex: 1; }
 
   .copy-btn {
@@ -198,7 +164,7 @@
     font-size: 12px;
     font-weight: 600;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -225,8 +191,8 @@
     color: #fff;
     font-size: 12px;
     font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: 6px 13px;
+    border-radius: 7px;
     cursor: pointer;
     align-items: center;
     gap: 6px;
@@ -247,7 +213,7 @@
     font-size: 12px;
     font-weight: 600;
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
     align-items: center;
     gap: 6px;
@@ -271,9 +237,9 @@
     right: 20px;
     bottom: 20px;
     z-index: 9999;
-    max-width: 440px;
+    max-width: 460px;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 9px;
     border: 1px solid var(--studio-border);
     background: var(--studio-bar);
     color: var(--studio-text);
@@ -297,9 +263,594 @@
 
   /* ───── Main Workspace ───── */
   .studio-main {
-    max-width: 1520px;
+    max-width: 1620px;
     margin: 0 auto;
     padding: 18px 20px 36px;
+  }
+
+  .studio-workspace {
+    display: grid;
+    grid-template-columns: 332px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  /* ───── Left Settings Panel ───── */
+  .settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 66px;
+  }
+
+  .cfg-card {
+    background: var(--studio-bar);
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .cfg-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .cfg-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--studio-muted);
+  }
+  .cfg-head-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mod-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(251, 188, 4, 0.16);
+    border: 1px solid rgba(251, 188, 4, 0.45);
+    color: var(--c-amber-hi);
+  }
+  .bundle-reset-btn {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .bundle-reset-btn:hover {
+    background: var(--accent-soft);
+  }
+
+  /* Info Button & Popover */
+  .info-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-muted);
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    font-family: Georgia, serif;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: border-color var(--tr), color var(--tr), background var(--tr);
+  }
+  .info-btn:hover,
+  .info-btn[aria-expanded="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .info-popover {
+    position: fixed;
+    z-index: 600;
+    width: min(360px, calc(100vw - 24px));
+    background: var(--studio-bar);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 15px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+    color: var(--studio-text);
+    font-size: 12px;
+    line-height: 1.48;
+    display: none;
+  }
+  .info-popover.open { display: block; }
+  .info-pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .info-pop-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--studio-text);
+  }
+  .info-pop-close {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-muted);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+  .info-pop-close:hover {
+    color: var(--studio-text);
+    border-color: var(--accent);
+  }
+  .info-pop-note {
+    color: var(--studio-muted);
+    font-size: 11.5px;
+    margin: 0 0 9px;
+  }
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .info-table td {
+    padding: 4px 6px 4px 0;
+    border-top: 1px solid var(--studio-border);
+    vertical-align: top;
+  }
+  .info-table tr:first-child td { border-top: none; }
+  .info-table .k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-right: 10px;
+  }
+  .info-table .sw {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    border: 1px solid rgba(128,128,128,0.4);
+    vertical-align: -1px;
+    margin-right: 5px;
+  }
+
+  .info-pill-btn {
+    border: 1px solid var(--studio-border);
+    background: var(--studio-btn);
+    color: var(--studio-muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px 5px 7px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background var(--tr), color var(--tr), border-color var(--tr);
+    white-space: nowrap;
+  }
+  .info-pill-btn:hover,
+  .info-pill-btn[aria-expanded="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .info-dot-i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-style: italic;
+    font-family: Georgia, serif;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .info-popover.wide {
+    width: min(460px, calc(100vw - 24px));
+  }
+  .tgt-row-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    color: var(--studio-text);
+    white-space: nowrap;
+  }
+  .tgt-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--studio-muted);
+  }
+  .tgt-dot.active { background: var(--c-green-hi); }
+  .tgt-dot.inactive { background: var(--studio-muted); opacity: 0.6; }
+  .tgt-dot.skipped,
+  .tgt-dot.external { background: var(--c-amber-hi); }
+  .tgt-detail {
+    color: var(--studio-text);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .tgt-path {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--studio-muted);
+    margin-top: 2px;
+    word-break: break-all;
+  }
+  .info-pop-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--studio-border);
+    font-size: 11px;
+    color: var(--studio-muted);
+    line-height: 1.4;
+  }
+  .info-pop-source {
+    display: inline-block;
+    margin-left: 6px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-muted);
+    font-weight: 500;
+    vertical-align: 1px;
+  }
+
+  /* Custom Preset Dropdown */
+  .preset-dropdown {
+    position: relative;
+  }
+  .dd-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color var(--tr), background var(--tr);
+  }
+  .dd-trigger:hover,
+  .preset-dropdown.open .dd-trigger {
+    border-color: var(--accent);
+  }
+  .dd-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid rgba(128,128,128,0.38);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .dd-swatch-dot {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.55);
+  }
+  .dd-main {
+    min-width: 0;
+    flex: 1;
+  }
+  .dd-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dd-meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--studio-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dd-chevron {
+    color: var(--studio-muted);
+    flex-shrink: 0;
+    transition: transform var(--tr);
+  }
+  .preset-dropdown.open .dd-chevron { transform: rotate(180deg); }
+
+  .dd-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 220;
+    background: var(--studio-bar);
+    border: 1px solid var(--studio-border);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    display: none;
+    max-height: 390px;
+    overflow-y: auto;
+  }
+  .preset-dropdown.open .dd-menu { display: block; }
+  .dd-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--studio-muted);
+    padding: 6px 8px 4px;
+  }
+  .dd-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--studio-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background var(--tr);
+  }
+  .dd-option:hover { background: var(--studio-btn); }
+  .dd-option.active {
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .dd-opt-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .dd-opt-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--studio-muted);
+    margin-top: 1px;
+  }
+
+  /* Palette List */
+  .palette-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--studio-muted);
+    margin-top: 2px;
+    padding-left: 2px;
+  }
+  .palette-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pal-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background var(--tr), border-color var(--tr);
+  }
+  .pal-row:hover {
+    background: var(--studio-btn);
+    border-color: var(--studio-border);
+  }
+  .pal-row.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .pal-swatches {
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(128,128,128,0.38);
+    flex-shrink: 0;
+  }
+  .pal-swatches span {
+    width: 11px;
+    height: 18px;
+    display: block;
+  }
+  .pal-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pal-row.active .pal-name {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .pal-hex {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--studio-muted);
+  }
+
+  /* Window Radius Chips */
+  .radius-chips {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .rad-chip {
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background var(--tr), border-color var(--tr), color var(--tr);
+  }
+  .rad-chip:hover {
+    background: var(--studio-btn);
+    border-color: var(--accent);
+  }
+  .rad-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .rad-detail {
+    background: var(--studio-bg);
+    border: 1px solid var(--studio-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .rad-detail-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--studio-text);
+  }
+  .rad-exp-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(251, 188, 4, 0.14);
+    border: 1px solid rgba(251, 188, 4, 0.42);
+    color: var(--c-amber-hi);
+  }
+  .rad-detail-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--studio-muted);
+  }
+
+  /* Accent 2x2 Grid */
+  .accent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .accent-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--tr), border-color var(--tr);
+  }
+  .accent-card:hover { background: var(--studio-btn); }
+  .accent-card.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .accent-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Performance Toggle */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .perf-btn {
+    border: 1px solid var(--studio-border);
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background var(--tr), border-color var(--tr), color var(--tr);
+  }
+  .perf-btn:hover { background: var(--studio-btn); }
+  .perf-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .perf-hint {
+    font-size: 11px;
+    color: var(--studio-muted);
+    line-height: 1.35;
+  }
+
+  /* ───── Right Preview Pane ───── */
+  .preview-pane {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .meta-strip {
@@ -307,8 +858,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px 12px;
+    margin-bottom: 11px;
     font-size: 12px;
     color: var(--studio-muted);
   }
@@ -322,7 +873,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--studio-bar);
     border: 1px solid var(--studio-border);
     color: var(--studio-text);
@@ -436,7 +987,7 @@
     background: var(--border-subtle);
     margin: 0 2px;
   }
-  .svitlo-dot {
+  .status-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -462,7 +1013,7 @@
     width: 288px;
     background: var(--bg-window);
     border: 1px solid var(--border);
-    border-radius: var(--r-window);
+    border-radius: var(--r-pop);
     padding: 12px;
     box-shadow: var(--shadow-pop);
     z-index: 30;
@@ -586,7 +1137,7 @@
     flex: 1;
     padding: 18px 18px 72px;
     display: grid;
-    grid-template-columns: 1.28fr 1fr;
+    grid-template-columns: 1.24fr 1fr;
     grid-template-rows: auto auto;
     gap: 16px;
     align-content: start;
@@ -605,7 +1156,7 @@
   }
   .win-header {
     height: 38px;
-    padding: 0 10px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -655,14 +1206,14 @@
     grid-row: 1 / span 2;
     min-height: 495px;
     display: grid;
-    grid-template-columns: 178px 1fr;
+    grid-template-columns: 168px 1fr;
   }
   .files-sidebar {
     background: var(--bg-sidebar);
     border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    padding: 8px;
+    padding: 10px 8px;
     gap: 2px;
   }
   .sidebar-head {
@@ -806,7 +1357,7 @@
     font-weight: 600;
   }
   .files-status {
-    padding: 6px 12px;
+    padding: 7px 14px;
     border-top: 1px solid var(--border-subtle);
     font-size: 11px;
     color: var(--text-muted);
@@ -815,7 +1366,7 @@
     background: var(--bg-sidebar);
   }
 
-  /* Window 2: Ghostty Terminal */
+  /* Window 2: Terminal */
   .win-term {
     grid-column: 2;
     grid-row: 1;
@@ -850,7 +1401,7 @@
     opacity: 0.9;
   }
 
-  /* Window 3: omawrite (Qt) + Libadwaita Controls */
+  /* Window 3: Editor + Libadwaita Controls */
   .right-bottom-stack {
     grid-column: 2;
     grid-row: 2;
@@ -1058,10 +1609,10 @@
 
   /* ───── Token Inspector Strip ───── */
   .inspector {
-    margin-top: 14px;
+    margin-top: 13px;
     background: var(--studio-bar);
     border: 1px solid var(--studio-border);
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 10px 12px;
     display: flex;
     flex-wrap: wrap;
@@ -1110,16 +1661,43 @@
     color: var(--studio-text);
   }
 
-  /* ───── Compare All 3 View ───── */
+  /* ───── Compare All 7 View ───── */
+  .compare-section { margin-bottom: 24px; }
+  .compare-section:last-child { margin-bottom: 0; }
+  .compare-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--studio-muted);
+    margin: 0 0 12px 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .compare-section-title span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--studio-bar);
+    border: 1px solid var(--studio-border);
+    color: var(--studio-text);
+  }
   .compare-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+  }
+  .compare-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .compare-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .compare-card {
     background: var(--studio-bar);
     border: 1px solid var(--studio-border);
-    border-radius: 11px;
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1150,7 +1728,7 @@
     font-family: var(--font-mono);
     font-size: 10px;
     padding: 2px 7px;
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--studio-bg);
     border: 1px solid var(--studio-border);
     color: var(--studio-text);
@@ -1281,15 +1859,11 @@
   .cmp-foot {
     padding: 10px 12px;
     border-top: 1px solid var(--studio-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
   }
   .cmp-open-btn {
     width: 100%;
     padding: 7px 10px;
-    border-radius: 6px;
+    border-radius: 7px;
     border: 1px solid var(--studio-border);
     background: var(--studio-bg);
     color: var(--studio-text);
@@ -1305,8 +1879,20 @@
 
   .hidden-view { display: none !important; }
 
-  @media (max-width: 1120px) {
-    .compare-grid { grid-template-columns: 1fr; }
+  @media (max-width: 1180px) {
+    .studio-workspace {
+      grid-template-columns: 1fr;
+    }
+    .settings-panel {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .compare-grid.cols-3,
+    .compare-grid.cols-2 {
+      grid-template-columns: 1fr;
+    }
     .desktop-canvas { grid-template-columns: 1fr; }
     .win-files { grid-column: 1; grid-row: auto; min-height: 360px; }
     .win-term { grid-column: 1; grid-row: auto; }
@@ -1321,354 +1907,424 @@
     <div class="brand-mark">E</div>
     <div>
       <div class="brand-title">EvaDesktop Studio</div>
-      <div class="brand-sub">GNOME 50 · Fedora 44 · Dell 3180</div>
+      <div class="brand-sub" data-i18n="brandSub">GNOME Theme Studio</div>
     </div>
   </div>
 
-  <div class="ctrl-group" role="group" aria-label="Вид">
-    <button class="seg-btn active" data-view="desktop">Рабочий стол</button>
-    <button class="seg-btn" data-view="compare">Сравнить все 3</button>
+  <div class="ctrl-group" role="group" aria-label="View">
+    <button class="seg-btn active" data-view="desktop" data-i18n="viewDesktop">Desktop</button>
+    <button class="seg-btn" data-view="compare" data-i18n="viewCompare">Compare all 7</button>
   </div>
 
-  <div class="ctrl-group" role="group" aria-label="Направление">
-    <span class="ctrl-label">Стиль</span>
-    <button class="seg-btn active" data-preset="crisp-graphite">Crisp Graphite</button>
-    <button class="seg-btn" data-preset="obsidian-sharp">Obsidian Sharp</button>
-    <button class="seg-btn" data-preset="soft-eva">Soft Eva</button>
+  <div class="ctrl-group" role="group" aria-label="Color Mode">
+    <button class="seg-btn active" data-mode="dark" data-i18n="modeDark">Dark</button>
+    <button class="seg-btn" data-mode="light" data-i18n="modeLight">Light</button>
   </div>
 
-  <div class="ctrl-group" role="group" aria-label="Тема">
-    <button class="seg-btn active" data-mode="dark">Ночь</button>
-    <button class="seg-btn" data-mode="light">День</button>
-  </div>
-
-  <div class="ctrl-group" role="group" aria-label="Скругления">
-    <span class="ctrl-label">Углы</span>
-    <button class="seg-btn" data-radius="10">10</button>
-    <button class="seg-btn active" data-radius="6">6</button>
-    <button class="seg-btn" data-radius="3">3</button>
-    <button class="seg-btn" data-radius="0">0</button>
-  </div>
-
-  <div class="ctrl-group" role="group" aria-label="Производительность">
-    <span class="ctrl-label">Скорость</span>
-    <button class="seg-btn active" data-perf="standard">Standard</button>
-    <button class="seg-btn" data-perf="lite">Lite / 3180</button>
-  </div>
-
-  <div class="ctrl-group" role="group" aria-label="Акцент">
-    <span class="ctrl-label">Акцент</span>
-    <div class="accent-dots">
-      <button class="accent-dot active" data-accent="blue" style="background:#4285f4" title="Blue (#4285f4)"></button>
-      <button class="accent-dot" data-accent="violet" style="background:#af5cf7" title="Eva Violet (#af5cf7)"></button>
-      <button class="accent-dot" data-accent="cyan" style="background:#24c1e0" title="Cyan (#24c1e0)"></button>
-      <button class="accent-dot" data-accent="emerald" style="background:#34a853" title="Emerald (#34a853)"></button>
-    </div>
+  <div class="ctrl-group" role="group" aria-label="Language">
+    <button class="seg-btn active" type="button" data-ui-lang="en">EN</button>
+    <button class="seg-btn" type="button" data-ui-lang="uk">UK</button>
+    <button class="seg-btn" type="button" data-ui-lang="ru">RU</button>
   </div>
 
   <div class="spacer"></div>
 
-  <button class="copy-btn" id="copyConfigBtn" type="button">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-    <span>Скопировать выбор</span>
+  <button class="info-pill-btn" type="button" data-info="targets" aria-expanded="false">
+    <span class="info-dot-i">i</span>
+    <span data-i18n="whatChanges">What changes</span>
+  </button>
+
+  <button class="copy-btn" id="copyCliBtn" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    <span data-i18n="copyCli">Copy CLI</span>
   </button>
 
   <button class="apply-btn studio-live-only" id="applySystemBtn" type="button">
-    <span>Применить в системе</span>
+    <span data-i18n="applySystem">Apply to System</span>
   </button>
 
-  <button class="reset-btn studio-live-only" id="resetSystemBtn" type="button" title="Откатить к заводской Adwaita">
-    <span>Откатить</span>
+  <button class="reset-btn studio-live-only" id="resetSystemBtn" type="button">
+    <span data-i18n="resetSystem">Reset</span>
   </button>
 </header>
 
 <main class="studio-main">
-  <div class="meta-strip">
-    <div class="meta-badges">
-      <span id="presetSummary"></span>
-      <span class="meta-badge" id="badgeRadius">radius: 6px</span>
-      <span class="meta-badge" id="badgePerf">perf: standard (120ms)</span>
-      <span class="meta-badge" id="badgeSource">base: agy-dark-adwaita (#1c1c1f)</span>
-      <span class="meta-badge studio-live-only" id="badgeLiveState">live: проверка…</span>
-    </div>
-    <div>Переключение день/ночь: <span class="kbd">Shift</span>+<span class="kbd">T</span> · Кликни по батарее, чтобы открыть/скрыть Quick Settings</div>
-  </div>
-
   <!-- ───── Single Desktop View ───── -->
   <section id="viewDesktop">
-    <div class="desktop-frame" id="desktopFrame">
-      <!-- Top Panel -->
-      <div class="gnome-panel">
-        <div class="panel-left">
-          <button class="panel-pill activities" title="Обзор" type="button">
-            <span class="act-pill"></span>
-            <span class="act-dot"></span>
-          </button>
-          <button class="panel-pill panel-clock" type="button" title="Часы сдвинуты влево (как в твоём setup)">
-            Сб 19 гру &nbsp;15:45
-          </button>
-        </div>
-
-        <div class="panel-right">
-          <!-- meteo -->
-          <button class="panel-pill" type="button" title="meteo@oleksiym.github.io">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            <span>+4°</span>
-          </button>
-          <!-- svitlo-indicator -->
-          <button class="panel-pill" type="button" title="svitlo-indicator@oleksiym.github.io">
-            <span class="svitlo-dot"></span>
-            <span>Є світло</span>
-          </button>
-          <span class="panel-divider"></span>
-          <!-- gnome-clip-notes -->
-          <button class="panel-pill" type="button" title="gnome-clip-notes@oleksiym.github.io">
-            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-          </button>
-          <!-- gnome-asr -->
-          <button class="panel-pill" type="button" title="gnome-asr@oleksiym.github.io">
-            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-          </button>
-          <!-- gnome-lng-switcher -->
-          <button class="panel-pill" type="button" title="gnome-lng-switcher@oleksiym.github.io">
-            <span class="lng-badge">UK</span>
-          </button>
-          <span class="panel-divider"></span>
-          <!-- System tray trigger -->
-          <button class="panel-pill active" id="trayTrigger" type="button" title="Открыть / скрыть Quick Settings">
-            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            <svg width="15" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="4.5" y="9.5" width="10" height="5" rx="0.8" fill="currentColor" stroke="none"/></svg>
-            <span style="font-variant-numeric:tabular-nums">84%</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Settings Popover -->
-      <div class="quick-settings" id="quickSettings">
-        <div class="qs-head">
-          <div class="qs-batt">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><rect x="4.5" y="9.5" width="10" height="5" fill="currentColor" stroke="none"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
-            84% · 4ч 10м
+    <div class="studio-workspace">
+      <!-- Left Settings Sidebar -->
+      <aside class="settings-panel" aria-label="Theme settings">
+        <!-- Block 1: Full Bundle Preset -->
+        <div class="cfg-card">
+          <div class="cfg-head">
+            <span class="cfg-title" data-i18n="cfgPreset">Preset</span>
+            <button class="info-btn" type="button" data-info="preset" aria-expanded="false" aria-label="Preset info">i</button>
+            <div class="cfg-head-right">
+              <span class="mod-badge hidden-view" id="bundleModBadge" data-i18n="modified">modified</span>
+              <button class="bundle-reset-btn hidden-view" id="bundleResetBtn" type="button" data-i18n="resetShort">reset</button>
+            </div>
           </div>
-          <div class="qs-actions">
-            <button class="qs-icon-btn" type="button" title="Скрыть меню" id="closeQsBtn">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+
+          <div class="preset-dropdown" id="presetDropdown">
+            <button class="dd-trigger" id="ddTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="dd-swatch" id="ddSwatch"><span class="dd-swatch-dot" id="ddSwatchDot"></span></span>
+              <span class="dd-main">
+                <div class="dd-name" id="ddName">Crisp Graphite</div>
+                <div class="dd-meta" id="ddMeta">8px · Blue · Standard</div>
+              </span>
+              <svg class="dd-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <button class="qs-icon-btn" type="button" title="Настройки">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <div class="dd-menu" id="ddMenu" role="listbox"></div>
+          </div>
+        </div>
+
+        <!-- Block 2: Palette / Background -->
+        <div class="cfg-card">
+          <div class="cfg-head">
+            <span class="cfg-title" data-i18n="cfgPalette">Palette &amp; Surface</span>
+            <button class="info-btn" type="button" data-info="palette" aria-expanded="false" aria-label="Palette info">i</button>
+          </div>
+          <div class="palette-group-label" data-i18n="groupEva">Eva Originals</div>
+          <div class="palette-list" id="paletteListEva"></div>
+          <div class="palette-group-label" style="margin-top:4px" data-i18n="groupOs">OS References</div>
+          <div class="palette-list" id="paletteListOs"></div>
+        </div>
+
+        <!-- Block 3: Window Corner Radius -->
+        <div class="cfg-card">
+          <div class="cfg-head">
+            <span class="cfg-title" data-i18n="cfgRadius">Corners (Window Radius)</span>
+            <button class="info-btn" type="button" data-info="radius" aria-expanded="false" aria-label="Radius info">i</button>
+          </div>
+          <div class="radius-chips" id="radiusChips">
+            <button class="rad-chip" type="button" data-radius="0">0</button>
+            <button class="rad-chip" type="button" data-radius="5">5</button>
+            <button class="rad-chip" type="button" data-radius="8">8</button>
+            <button class="rad-chip" type="button" data-radius="10">10</button>
+            <button class="rad-chip" type="button" data-radius="12">12</button>
+            <button class="rad-chip" type="button" data-radius="15">15</button>
+            <button class="rad-chip" type="button" data-radius="20">20</button>
+          </div>
+          <div class="rad-detail" id="radDetail">
+            <div class="rad-detail-top">
+              <span id="radDetailTitle">8px — Windows 11</span>
+              <span class="rad-exp-badge hidden-view" id="radExpBadge" data-i18n="expGtk4">experimental in GTK4</span>
+            </div>
+            <div class="rad-detail-sub" id="radDetailSub">cards 6px · buttons 5px · popups 10px</div>
+          </div>
+        </div>
+
+        <!-- Block 4: Accent -->
+        <div class="cfg-card">
+          <div class="cfg-head">
+            <span class="cfg-title" data-i18n="cfgAccent">Accent</span>
+          </div>
+          <div class="accent-grid">
+            <button class="accent-card" type="button" data-accent="blue">
+              <span class="accent-swatch" style="background:#4285f4"></span>
+              <span>Blue</span>
+            </button>
+            <button class="accent-card" type="button" data-accent="violet">
+              <span class="accent-swatch" style="background:#af5cf7"></span>
+              <span>Violet</span>
+            </button>
+            <button class="accent-card" type="button" data-accent="cyan">
+              <span class="accent-swatch" style="background:#24c1e0"></span>
+              <span>Cyan</span>
+            </button>
+            <button class="accent-card" type="button" data-accent="emerald">
+              <span class="accent-swatch" style="background:#34a853"></span>
+              <span>Emerald</span>
             </button>
           </div>
         </div>
 
-        <div class="qs-sliders">
-          <div class="qs-slider-row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            <div class="slider-track"><div class="slider-fill" style="width:68%"><span class="slider-thumb"></span></div></div>
+        <!-- Block 5: Performance -->
+        <div class="cfg-card">
+          <div class="cfg-head">
+            <span class="cfg-title" data-i18n="cfgPerf">Performance</span>
+            <button class="info-btn" type="button" data-info="perf" aria-expanded="false" aria-label="Performance info">i</button>
           </div>
-          <div class="qs-slider-row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
-            <div class="slider-track"><div class="slider-fill" style="width:82%"><span class="slider-thumb"></span></div></div>
+          <div class="perf-grid">
+            <button class="perf-btn" type="button" data-perf="standard">Standard</button>
+            <button class="perf-btn" type="button" data-perf="lite" data-i18n="perfLite">Lite</button>
           </div>
+          <div class="perf-hint" id="perfHint">Soft shadows · smooth 120ms transitions</div>
+        </div>
+      </aside>
+
+      <!-- Right Preview Area -->
+      <div class="preview-pane">
+        <div class="meta-strip">
+          <div class="meta-badges">
+            <span id="presetSummary"></span>
+            <span class="meta-badge" id="badgeRadius">win 8px · card 6px · ctrl 5px</span>
+            <span class="meta-badge" id="badgePerf">perf: standard (120ms)</span>
+            <span class="meta-badge" id="badgeSource">base: Graphite neutral (#1c1c1f)</span>
+            <span class="meta-badge studio-live-only" id="badgeLiveState">live: checking…</span>
+          </div>
+          <div><span data-i18n="shortcutLabel">Dark/Light:</span> <span class="kbd">Shift</span>+<span class="kbd">T</span></div>
         </div>
 
-        <div class="qs-grid">
-          <button class="qs-toggle on" type="button" data-qs-toggle>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-            <span>Wi-Fi<span class="sub">Home_5G</span></span>
-          </button>
-          <button class="qs-toggle" type="button" data-qs-toggle>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
-            <span>Bluetooth<span class="sub">Выкл</span></span>
-          </button>
-          <button class="qs-toggle on" type="button" data-qs-toggle>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/></svg>
-            <span>Ночной свет<span class="sub">4200K</span></span>
-          </button>
-          <button class="qs-toggle" type="button" id="qsThemeToggle">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <span>Режим<span class="sub" id="qsThemeLabel">Ночь</span></span>
-          </button>
+        <div class="desktop-frame" id="desktopFrame">
+          <!-- Top Panel -->
+          <div class="gnome-panel">
+            <div class="panel-left">
+              <button class="panel-pill activities" title="Overview" type="button">
+                <span class="act-pill"></span>
+                <span class="act-dot"></span>
+              </button>
+              <button class="panel-pill panel-clock" type="button" title="Clock &amp; Calendar">
+                Tue Dec 22 &nbsp;12:30
+              </button>
+            </div>
+
+            <div class="panel-right">
+              <!-- Weather -->
+              <button class="panel-pill" type="button" title="Weather">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                <span>+18°</span>
+              </button>
+              <span class="panel-divider"></span>
+              <!-- Clipboard -->
+              <button class="panel-pill" type="button" title="Clipboard">
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              </button>
+              <!-- Keyboard layout -->
+              <button class="panel-pill" id="lngToggleBtn" type="button" title="Keyboard layout">
+                <span class="lng-badge" id="lngBadge">EN</span>
+              </button>
+              <span class="panel-divider"></span>
+              <!-- System tray trigger -->
+              <button class="panel-pill active" id="trayTrigger" type="button" title="Toggle Quick Settings">
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <svg width="15" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="4.5" y="9.5" width="10" height="5" rx="0.8" fill="currentColor" stroke="none"/></svg>
+                <span style="font-variant-numeric:tabular-nums">84%</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Settings Popover -->
+          <div class="quick-settings" id="quickSettings">
+            <div class="qs-head">
+              <div class="qs-batt">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><rect x="4.5" y="9.5" width="10" height="5" fill="currentColor" stroke="none"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+                84% · 4h 10m
+              </div>
+              <div class="qs-actions">
+                <button class="qs-icon-btn" type="button" title="Close" id="closeQsBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <button class="qs-icon-btn" type="button" title="Settings">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="qs-sliders">
+              <div class="qs-slider-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <div class="slider-track"><div class="slider-fill" style="width:68%"><span class="slider-thumb"></span></div></div>
+              </div>
+              <div class="qs-slider-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+                <div class="slider-track"><div class="slider-fill" style="width:82%"><span class="slider-thumb"></span></div></div>
+              </div>
+            </div>
+
+            <div class="qs-grid">
+              <button class="qs-toggle on" type="button" data-qs-toggle>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                <span>Wi-Fi<span class="sub">Home_5G</span></span>
+              </button>
+              <button class="qs-toggle" type="button" data-qs-toggle>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+                <span>Bluetooth<span class="sub" data-i18n="qsOff">Off</span></span>
+              </button>
+              <button class="qs-toggle on" type="button" data-qs-toggle>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/></svg>
+                <span><span data-i18n="qsNightLight">Night Light</span><span class="sub">4200K</span></span>
+              </button>
+              <button class="qs-toggle" type="button" id="qsThemeToggle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span><span data-i18n="qsMode">Mode</span><span class="sub" id="qsThemeLabel">Dark</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Windows Grid -->
+          <div class="desktop-canvas">
+            <!-- Window 1: Files (Nautilus / Libadwaita) -->
+            <article class="win win-files">
+              <aside class="files-sidebar">
+                <div class="sidebar-head">
+                  <span data-i18n="filesTitle">Files</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <div class="side-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  <span data-i18n="sideHome">Home</span>
+                </div>
+                <div class="side-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span data-i18n="sideDocs">Documents</span>
+                </div>
+                <div class="side-item active">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  Applications
+                </div>
+                <div class="side-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="sideDownloads">Downloads</span>
+                </div>
+                <div class="side-sep"></div>
+                <div class="side-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  <span data-i18n="sideTrash">Trash</span>
+                </div>
+
+                <div class="sidebar-disk">
+                  <div style="display:flex;justify-content:space-between"><span>System SSD</span><span>38%</span></div>
+                  <div class="disk-bar"><span></span></div>
+                </div>
+              </aside>
+
+              <div class="files-main">
+                <div class="win-header">
+                  <div class="nav-group">
+                    <button class="icon-btn" type="button" title="Back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                    <button class="icon-btn" type="button" title="Forward" style="opacity:.45"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                  </div>
+                  <div class="breadcrumb">
+                    <span>Applications</span><span>/</span><span class="cur">EvaDesktop</span>
+                  </div>
+                  <div class="win-btns">
+                    <button class="win-btn" type="button" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2" y1="6" x2="10" y2="6"/></svg></button>
+                    <button class="win-btn" type="button" aria-label="Maximize"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+                    <button class="win-btn close" type="button" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="files-grid" id="filesGrid"></div>
+
+                <div class="files-status">
+                  <span><span data-i18n="selectedLabel">Selected:</span> <strong id="selectedFileName">eva-shell</strong></span>
+                  <span data-i18n="itemsMeta">8 items · 42 KB</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Window 2: Terminal -->
+            <article class="win win-term">
+              <div class="win-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <div class="win-title">terminal — ~/Applications/EvaDesktop</div>
+                <div class="win-btns">
+                  <button class="win-btn" type="button" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2" y1="6" x2="10" y2="6"/></svg></button>
+                  <button class="win-btn close" type="button" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
+                </div>
+              </div>
+              <div class="term-body" id="termBody">
+                <div class="term-line"><span class="t-prompt">user@gnome</span> <span class="t-path">~/EvaDesktop</span> <span class="t-dim">❯</span> <span class="t-cmd" id="termCmd">eva-theme apply --preset crisp-graphite --accent blue --radius 8 --perf standard</span></div>
+                <div class="term-line"><span class="t-cyan">▸</span> <span class="t-dim">source:</span>  tokens.json <span class="t-violet">(window radius tokens)</span></div>
+                <div class="term-line"><span class="t-green">✓</span> gtk-4.0 / libadwaita   <span class="t-dim">~/.config/gtk-4.0/gtk.css</span></div>
+                <div class="term-line"><span class="t-green">✓</span> gnome-shell            <span class="t-dim">~/.local/share/themes/Eva-Dark</span></div>
+                <div class="term-line"><span class="t-green">✓</span> icons / terminal       <span class="t-dim">Eva-Icons · ptyxis palette</span></div>
+                <div class="term-line"><span class="t-amber">!</span> <span class="t-dim" id="termPerfLine">standard profile: subtle shadows · transitions: 120ms</span></div>
+                <div class="term-line"><span class="t-red">■</span><span class="t-green">■</span><span class="t-amber">■</span><span class="t-cyan">■</span><span class="t-violet">■</span>  <span class="t-dim">ready in</span> 14ms<span class="t-dim"> — 0 warnings</span></div>
+                <div class="term-line"><span class="t-prompt">user@gnome</span> <span class="t-path">~/EvaDesktop</span> <span class="t-dim">❯</span><span class="t-cursor"></span></div>
+              </div>
+            </article>
+
+            <!-- Window 3: Editor + Libadwaita Controls -->
+            <div class="right-bottom-stack">
+              <article class="win">
+                <div class="win-header">
+                  <div class="win-title">notes.md</div>
+                  <span class="qt-badge">Markdown</span>
+                  <div class="win-btns">
+                    <button class="win-btn close" type="button" aria-label="Close"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
+                  </div>
+                </div>
+                <div class="omawrite-body">
+                  <h2 class="md-h1"><span>#</span>EvaDesktop</h2>
+                  <ul class="md-list" id="mdList"></ul>
+                  <blockquote class="md-quote" data-i18n="mdQuote">
+                    Clarity over clutter — calm lines, crisp contrast, and zero overhead.
+                  </blockquote>
+                </div>
+              </article>
+
+              <div class="controls-card">
+                <div class="ctrl-row">
+                  <button class="adw-btn primary" type="button" data-i18n="btnApply">Apply</button>
+                  <button class="adw-btn" type="button" data-i18n="btnPreview">Preview</button>
+                  <button class="adw-btn danger" type="button" data-i18n="btnReset">Reset</button>
+                  <button class="adw-switch on" type="button" data-sw aria-label="Switch 1"></button>
+                  <button class="adw-switch" type="button" data-sw aria-label="Switch 2"></button>
+                </div>
+                <div class="ctrl-row">
+                  <input class="adw-input" id="mockInput" type="text" value="Eva-Dark (focus)" aria-label="Input field" />
+                  <div class="toast-pill">
+                    <span class="status-dot"></span>
+                    <span data-i18n="pillSaved">Saved</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimal Bottom Dock -->
+          <nav class="eva-dock" aria-label="Application dock">
+            <button class="dock-item" type="button" title="Files">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.2l1.8 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11Z" fill="var(--accent-solid)"/></svg>
+              <span class="dock-dot"></span>
+            </button>
+            <button class="dock-item" type="button" title="Terminal">
+              <svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4" stroke="var(--t-cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <span class="dock-dot"></span>
+            </button>
+            <button class="dock-item" type="button" title="Browser">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--text-secondary)" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="var(--text-secondary)" stroke-width="1.4"/><line x1="3.5" y1="12" x2="20.5" y2="12" stroke="var(--text-secondary)" stroke-width="1.4"/></svg>
+            </button>
+            <button class="dock-item" type="button" title="Editor">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/><line x1="8" y1="9" x2="16" y2="9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="13" x2="15" y2="13" stroke="var(--text-secondary)" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="17" x2="12" y2="17" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="dock-dot"></span>
+            </button>
+            <span class="dock-sep"></span>
+            <button class="dock-item" type="button" title="EvaDesktop">
+              <svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="evaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285f4"/><stop offset="100%" stop-color="#af5cf7"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#evaGrad)"/><path d="M15 8.5H9.5v3.3h4.5v1.8H9.5v3.2H15" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <span class="dock-dot"></span>
+            </button>
+            <button class="dock-item" type="button" title="Notes">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2.5" stroke="var(--t-amber)" stroke-width="1.7"/><path d="M9 4V2.8A.8.8 0 0 1 9.8 2h4.4a.8.8 0 0 1 .8.8V4" stroke="var(--t-amber)" stroke-width="1.7"/></svg>
+            </button>
+          </nav>
         </div>
+
+        <!-- Live Token Inspector -->
+        <div class="inspector" id="tokenInspector"></div>
       </div>
-
-      <!-- Desktop Windows Grid -->
-      <div class="desktop-canvas">
-        <!-- Window 1: Files (Nautilus / Libadwaita) -->
-        <article class="win win-files">
-          <aside class="files-sidebar">
-            <div class="sidebar-head">
-              <span>Файлы</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </div>
-            <div class="side-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-              Дом
-            </div>
-            <div class="side-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              Документы
-            </div>
-            <div class="side-item active">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-              Applications
-            </div>
-            <div class="side-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Загрузки
-            </div>
-            <div class="side-sep"></div>
-            <div class="side-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-              Корзина
-            </div>
-
-            <div class="sidebar-disk">
-              <div style="display:flex;justify-content:space-between"><span>Fedora SSD</span><span>38%</span></div>
-              <div class="disk-bar"><span></span></div>
-            </div>
-          </aside>
-
-          <div class="files-main">
-            <div class="win-header">
-              <div class="nav-group">
-                <button class="icon-btn" type="button" title="Назад"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
-                <button class="icon-btn" type="button" title="Вперёд" style="opacity:.45"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
-              </div>
-              <div class="breadcrumb">
-                <span>Applications</span><span>/</span><span class="cur">EvaDesktop</span>
-              </div>
-              <div class="win-btns">
-                <button class="win-btn" type="button" aria-label="Свернуть"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2" y1="6" x2="10" y2="6"/></svg></button>
-                <button class="win-btn" type="button" aria-label="Развернуть"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
-                <button class="win-btn close" type="button" aria-label="Закрыть"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
-              </div>
-            </div>
-
-            <div class="files-grid" id="filesGrid"></div>
-
-            <div class="files-status">
-              <span>Выбрано: <strong>eva-shell</strong></span>
-              <span>8 элементов · 42 КБ</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Window 2: Ghostty Terminal -->
-        <article class="win win-term">
-          <div class="win-header">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            <div class="win-title">ghostty — ~/Applications/EvaDesktop</div>
-            <div class="win-btns">
-              <button class="win-btn" type="button" aria-label="Свернуть"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2" y1="6" x2="10" y2="6"/></svg></button>
-              <button class="win-btn close" type="button" aria-label="Закрыть"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
-            </div>
-          </div>
-          <div class="term-body" id="termBody">
-            <div class="term-line"><span class="t-prompt">eva@fedora</span> <span class="t-path">~/Applications/EvaDesktop</span> <span class="t-dim">❯</span> <span class="t-cmd" id="termCmd">eva-theme build --preset crisp-graphite --perf standard</span></div>
-            <div class="term-line"><span class="t-cyan">▸</span> <span class="t-dim">source:</span>  tokens.json <span class="t-violet">(agy-dark palette)</span></div>
-            <div class="term-line"><span class="t-green">✓</span> gtk-4.0 / libadwaita   <span class="t-dim">dist/Eva/gtk-4.0/gtk.css</span></div>
-            <div class="term-line"><span class="t-green">✓</span> gnome-shell 50.6       <span class="t-dim">dist/Eva/gnome-shell/</span></div>
-            <div class="term-line"><span class="t-green">✓</span> omawrite (Qt QSS)      <span class="t-dim">dist/omawrite/eva.qss</span></div>
-            <div class="term-line"><span class="t-amber">!</span> <span class="t-dim" id="termPerfLine">shadows: soft · transitions: 120ms</span></div>
-            <div class="term-line"><span class="t-red">■</span><span class="t-green">■</span><span class="t-amber">■</span><span class="t-cyan">■</span><span class="t-violet">■</span>  <span class="t-dim">ready in</span> 14ms<span class="t-dim"> — 0 warnings</span></div>
-            <div class="term-line"><span class="t-prompt">eva@fedora</span> <span class="t-path">~/Applications/EvaDesktop</span> <span class="t-dim">❯</span><span class="t-cursor"></span></div>
-          </div>
-        </article>
-
-        <!-- Window 3: omawrite (Qt) + Libadwaita Controls -->
-        <div class="right-bottom-stack">
-          <article class="win">
-            <div class="win-header">
-              <div class="win-title">omawrite — notes.md</div>
-              <span class="qt-badge">C + Qt</span>
-              <div class="win-btns">
-                <button class="win-btn close" type="button" aria-label="Закрыть"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
-              </div>
-            </div>
-            <div class="omawrite-body">
-              <h2 class="md-h1"><span>#</span>EvaDesktop</h2>
-              <ul class="md-list">
-                <li>Единые токены → <span class="md-code">GTK4</span>, <span class="md-code">Shell</span> и <span class="md-code">Qt QSS</span></li>
-                <li>Дневная + ночная пара для <strong>nightthemeswitcher</strong></li>
-                <li>Профиль <strong>Lite</strong>: ноль теней и переходов под Dell 3180</li>
-              </ul>
-              <blockquote class="md-quote">
-                Красота — не в излишествах, а в ясности, контрасте и спокойных линиях.
-              </blockquote>
-            </div>
-          </article>
-
-          <div class="controls-card">
-            <div class="ctrl-row">
-              <button class="adw-btn primary" type="button">Применить</button>
-              <button class="adw-btn" type="button">Предпросмотр</button>
-              <button class="adw-btn danger" type="button">Сбросить</button>
-              <button class="adw-switch on" type="button" data-sw aria-label="Переключатель 1"></button>
-              <button class="adw-switch" type="button" data-sw aria-label="Переключатель 2"></button>
-            </div>
-            <div class="ctrl-row">
-              <input class="adw-input" type="text" value="Eva-Dark (фокус)" aria-label="Поле ввода" />
-              <div class="toast-pill">
-                <span class="svitlo-dot"></span>
-                <span>Сохранено</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Minimal Bottom Dock -->
-      <nav class="eva-dock" aria-label="Eva Mini-Dock">
-        <!-- Files -->
-        <button class="dock-item" type="button" title="Файлы">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.2l1.8 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11Z" fill="var(--accent-solid)"/></svg>
-          <span class="dock-dot"></span>
-        </button>
-        <!-- Ghostty -->
-        <button class="dock-item" type="button" title="Ghostty">
-          <svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4" stroke="var(--t-cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-          <span class="dock-dot"></span>
-        </button>
-        <!-- Browser -->
-        <button class="dock-item" type="button" title="Браузер">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--text-secondary)" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="var(--text-secondary)" stroke-width="1.4"/><line x1="3.5" y1="12" x2="20.5" y2="12" stroke="var(--text-secondary)" stroke-width="1.4"/></svg>
-        </button>
-        <!-- omawrite -->
-        <button class="dock-item" type="button" title="omawrite">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/><line x1="8" y1="9" x2="16" y2="9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="13" x2="15" y2="13" stroke="var(--text-secondary)" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="17" x2="12" y2="17" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <span class="dock-dot"></span>
-        </button>
-        <span class="dock-sep"></span>
-        <!-- Eva / Antigravity -->
-        <button class="dock-item" type="button" title="Эва / Antigravity">
-          <svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="evaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285f4"/><stop offset="100%" stop-color="#af5cf7"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#evaGrad)"/><path d="M15 8.5H9.5v3.3h4.5v1.8H9.5v3.2H15" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-          <span class="dock-dot"></span>
-        </button>
-        <!-- Notes -->
-        <button class="dock-item" type="button" title="GnomeClipNotes">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2.5" stroke="var(--t-amber)" stroke-width="1.7"/><path d="M9 4V2.8A.8.8 0 0 1 9.8 2h4.4a.8.8 0 0 1 .8.8V4" stroke="var(--t-amber)" stroke-width="1.7"/></svg>
-        </button>
-      </nav>
     </div>
-
-    <!-- Live Token Inspector -->
-    <div class="inspector" id="tokenInspector"></div>
   </section>
 
-  <!-- ───── Compare All 3 View ───── -->
+  <!-- ───── Compare All 7 View ───── -->
   <section id="viewCompare" class="hidden-view">
-    <div class="compare-grid" id="compareGrid"></div>
+    <div id="compareRoot"></div>
   </section>
 </main>
+
+<!-- Floating Info Popover -->
+<div class="info-popover" id="infoPopover" role="dialog" aria-modal="false"></div>
 
 <script>
 (() => {
   const ACCENTS = {
-    blue:    { name: 'Blue',       light: '#2b6de0', dark: '#669df6', solid: '#4285f4', softDark: 'rgba(102,157,246,0.16)', softLight: 'rgba(43,109,224,0.13)' },
-    violet:  { name: 'Eva Violet', light: '#8e3ce0', dark: '#c58af9', solid: '#af5cf7', softDark: 'rgba(197,138,249,0.16)', softLight: 'rgba(142,60,224,0.12)' },
-    cyan:    { name: 'Cyan',       light: '#0f9ab5', dark: '#4fd1e8', solid: '#24c1e0', softDark: 'rgba(79,209,232,0.16)',  softLight: 'rgba(15,154,181,0.13)' },
-    emerald: { name: 'Emerald',    light: '#238c40', dark: '#4cd97b', solid: '#34a853', softDark: 'rgba(76,217,123,0.15)',  softLight: 'rgba(35,140,64,0.13)' }
+    blue:    { name: 'Blue',    light: '#2b6de0', dark: '#669df6', solid: '#4285f4', softDark: 'rgba(102,157,246,0.16)', softLight: 'rgba(43,109,224,0.13)' },
+    violet:  { name: 'Violet',  light: '#8e3ce0', dark: '#c58af9', solid: '#af5cf7', softDark: 'rgba(197,138,249,0.16)', softLight: 'rgba(142,60,224,0.12)' },
+    cyan:    { name: 'Cyan',    light: '#0f9ab5', dark: '#4fd1e8', solid: '#24c1e0', softDark: 'rgba(79,209,232,0.16)',  softLight: 'rgba(15,154,181,0.13)' },
+    emerald: { name: 'Emerald', light: '#238c40', dark: '#4cd97b', solid: '#34a853', softDark: 'rgba(76,217,123,0.15)',  softLight: 'rgba(35,140,64,0.13)' }
   };
 
   const TERM_COLORS = {
@@ -1676,12 +2332,48 @@
     light: { red: '#c5221f', green: '#1e8e3e', amber: '#b06000', blue: '#1a73e8', violet: '#7627bb', cyan: '#007b83' }
   };
 
+  const VALID_RADII = [0, 5, 8, 10, 12, 15, 20];
+  const LEGACY_RADIUS_MAP = { 0: 0, 3: 5, 6: 8, 10: 12 };
+
+  const RADII_META = {
+    0:  { win: 0,  card: 0,  ctrl: 0,  pill: 0,   pop: 0,  folderRx: 0 },
+    5:  { win: 5,  card: 3,  ctrl: 2,  pill: 3,   pop: 7,  folderRx: 1.2 },
+    8:  { win: 8,  card: 6,  ctrl: 5,  pill: 999, pop: 10, folderRx: 2.4 },
+    10: { win: 10, card: 8,  ctrl: 6,  pill: 999, pop: 12, folderRx: 3.0 },
+    12: { win: 12, card: 10, ctrl: 8,  pill: 999, pop: 14, folderRx: 3.8 },
+    15: { win: 15, card: 12, ctrl: 9,  pill: 999, pop: 16, folderRx: 4.2 },
+    20: { win: 20, card: 14, ctrl: 10, pill: 999, pop: 18, folderRx: 4.8, experimental: true }
+  };
+
   const PRESETS = {
+    'soft-eva': {
+      name: 'Soft Eva',
+      group: 'eva',
+      source: 'Slate-indigo (#1b1c22)',
+      defaultRadius: 12,
+      defaultAccent: 'violet',
+      dark: {
+        desk: '#14141a', grad1: 'rgba(175,92,247,0.11)', grad2: 'rgba(36,193,224,0.07)',
+        panel: '#17171d', window: '#1b1c22', sidebar: '#17181e',
+        surface: '#262832', surfaceHover: '#303340', input: '#20222b',
+        border: '#3c3f4e', borderSubtle: '#2c2f3b',
+        text: '#eceef2', textSec: '#c0c3ce', textMuted: '#828696',
+        studioBg: '#0f0f15', studioBar: '#16161e', studioBorder: '#2b2d3b'
+      },
+      light: {
+        desk: '#e9e7f0', grad1: 'rgba(175,92,247,0.09)', grad2: 'rgba(36,193,224,0.06)',
+        panel: '#f3f2f7', window: '#faf9fc', sidebar: '#f2f0f7',
+        surface: '#ffffff', surfaceHover: '#ece9f5', input: '#ffffff',
+        border: '#dad6e6', borderSubtle: '#e8e5f1',
+        text: '#1f1d28', textSec: '#4d495e', textMuted: '#757089',
+        studioBg: '#e2dfeb', studioBar: '#f6f5fa', studioBorder: '#d2cde0'
+      }
+    },
     'crisp-graphite': {
       name: 'Crisp Graphite',
-      tagline: 'Баланс и ясность (база agy-dark-adwaita)',
-      source: 'agy-dark-adwaita (#1c1c1f)',
-      defaultRadius: 6,
+      group: 'eva',
+      source: 'Graphite neutral (#1c1c1f)',
+      defaultRadius: 8,
       defaultAccent: 'blue',
       dark: {
         desk: '#141518', grad1: 'rgba(66,133,244,0.09)', grad2: 'rgba(175,92,247,0.06)',
@@ -1702,9 +2394,9 @@
     },
     'obsidian-sharp': {
       name: 'Obsidian Sharp',
-      tagline: 'Инженерная точность (база agy-dark-cursor)',
-      source: 'agy-dark-cursor (#141414)',
-      defaultRadius: 3,
+      group: 'eva',
+      source: 'Deep obsidian (#141414)',
+      defaultRadius: 5,
       defaultAccent: 'cyan',
       dark: {
         desk: '#0d0d0f', grad1: 'rgba(36,193,224,0.07)', grad2: 'rgba(66,133,244,0.05)',
@@ -1723,64 +2415,781 @@
         studioBg: '#d9dde3', studioBar: '#f2f4f7', studioBorder: '#c9cfd8'
       }
     },
-    'soft-eva': {
-      name: 'Soft Eva',
-      tagline: 'Живая гармония и характер Эвы',
-      source: 'Eva slate-indigo (#1b1c22)',
-      defaultRadius: 10,
-      defaultAccent: 'violet',
+    'adwaita-modern': {
+      name: 'Adwaita Modern',
+      group: 'os',
+      source: 'libadwaita 1.9 (#222226)',
+      defaultRadius: 15,
+      defaultAccent: 'blue',
       dark: {
-        desk: '#14141a', grad1: 'rgba(175,92,247,0.11)', grad2: 'rgba(36,193,224,0.07)',
-        panel: '#17171d', window: '#1b1c22', sidebar: '#17181e',
-        surface: '#262832', surfaceHover: '#303340', input: '#20222b',
-        border: '#3c3f4e', borderSubtle: '#2c2f3b',
-        text: '#eceef2', textSec: '#c0c3ce', textMuted: '#828696',
-        studioBg: '#0f0f15', studioBar: '#16161e', studioBorder: '#2b2d3b'
+        desk: '#16161a', grad1: 'rgba(53,132,228,0.10)', grad2: 'rgba(145,65,172,0.06)',
+        panel: '#1d1d20', window: '#222226', sidebar: '#2e2e32',
+        surface: '#333337', surfaceHover: '#3d3d42', input: '#2b2b30',
+        border: '#46464c', borderSubtle: '#343439',
+        text: '#ffffff', textSec: '#c8c8ce', textMuted: '#8c8c96',
+        studioBg: '#121216', studioBar: '#1a1a1f', studioBorder: '#2f2f37'
       },
       light: {
-        desk: '#e9e7f0', grad1: 'rgba(175,92,247,0.09)', grad2: 'rgba(36,193,224,0.06)',
-        panel: '#f3f2f7', window: '#faf9fc', sidebar: '#f2f0f7',
-        surface: '#ffffff', surfaceHover: '#ece9f5', input: '#ffffff',
-        border: '#dad6e6', borderSubtle: '#e8e5f1',
-        text: '#1f1d28', textSec: '#4d495e', textMuted: '#757089',
-        studioBg: '#e2dfeb', studioBar: '#f6f5fa', studioBorder: '#d2cde0'
+        desk: '#e5e5eb', grad1: 'rgba(53,132,228,0.08)', grad2: 'rgba(145,65,172,0.05)',
+        panel: '#f3f3f5', window: '#fafafb', sidebar: '#ebebed',
+        surface: '#ffffff', surfaceHover: '#e6e6ea', input: '#ffffff',
+        border: '#d5d5dc', borderSubtle: '#e6e6eb',
+        text: '#24242b', textSec: '#52525c', textMuted: '#7a7a85',
+        studioBg: '#e0e0e6', studioBar: '#f4f4f7', studioBorder: '#d0d0d8'
+      }
+    },
+    'adwaita-classic': {
+      name: 'Adwaita Classic',
+      group: 'os',
+      source: 'libadwaita 1.5 (#242424)',
+      defaultRadius: 12,
+      defaultAccent: 'blue',
+      dark: {
+        desk: '#181818', grad1: 'rgba(53,132,228,0.08)', grad2: 'rgba(255,255,255,0.03)',
+        panel: '#1e1e1e', window: '#242424', sidebar: '#303030',
+        surface: '#353535', surfaceHover: '#404040', input: '#2c2c2c',
+        border: '#4a4a4a', borderSubtle: '#363636',
+        text: '#ffffff', textSec: '#cccccc', textMuted: '#929292',
+        studioBg: '#141414', studioBar: '#1c1c1c', studioBorder: '#333333'
+      },
+      light: {
+        desk: '#e4e4e4', grad1: 'rgba(53,132,228,0.07)', grad2: 'rgba(0,0,0,0.02)',
+        panel: '#f2f2f2', window: '#fafafa', sidebar: '#ebebeb',
+        surface: '#ffffff', surfaceHover: '#e6e6e6', input: '#ffffff',
+        border: '#d4d4d4', borderSubtle: '#e5e5e5',
+        text: '#2e2e2e', textSec: '#595959', textMuted: '#808080',
+        studioBg: '#dfdfdf', studioBar: '#f3f3f3', studioBorder: '#cecece'
+      }
+    },
+    'macos-dark': {
+      name: 'macOS',
+      group: 'os',
+      source: 'macOS AppKit (#1e1e1e)',
+      defaultRadius: 20,
+      defaultAccent: 'blue',
+      dark: {
+        desk: '#131315', grad1: 'rgba(66,133,244,0.09)', grad2: 'rgba(175,92,247,0.07)',
+        panel: '#19191b', window: '#1e1e1e', sidebar: '#252527',
+        surface: '#2c2c2e', surfaceHover: '#363639', input: '#262628',
+        border: '#424246', borderSubtle: '#313135',
+        text: '#f5f5f7', textSec: '#c2c2c7', textMuted: '#86868b',
+        studioBg: '#101012', studioBar: '#18181a', studioBorder: '#2c2c30'
+      },
+      light: {
+        desk: '#e7e7ec', grad1: 'rgba(66,133,244,0.07)', grad2: 'rgba(175,92,247,0.05)',
+        panel: '#f5f5f7', window: '#ffffff', sidebar: '#f2f2f5',
+        surface: '#ffffff', surfaceHover: '#e8e8ed', input: '#ffffff',
+        border: '#d2d2d7', borderSubtle: '#e5e5ea',
+        text: '#1d1d1f', textSec: '#515154', textMuted: '#86868b',
+        studioBg: '#e2e2e7', studioBar: '#f5f5f7', studioBorder: '#d2d2d7'
+      }
+    },
+    'windows-11': {
+      name: 'Windows 11',
+      group: 'os',
+      source: 'Fluent 2 WinUI 3 (#202020)',
+      defaultRadius: 8,
+      defaultAccent: 'blue',
+      dark: {
+        desk: '#141517', grad1: 'rgba(66,133,244,0.10)', grad2: 'rgba(36,193,224,0.06)',
+        panel: '#1c1c1c', window: '#202020', sidebar: '#272727',
+        surface: '#2c2c2c', surfaceHover: '#373737', input: '#292929',
+        border: '#444444', borderSubtle: '#333333',
+        text: '#ffffff', textSec: '#d0d0d0', textMuted: '#9a9a9a',
+        studioBg: '#111112', studioBar: '#1a1a1a', studioBorder: '#303030'
+      },
+      light: {
+        desk: '#e4e7ec', grad1: 'rgba(66,133,244,0.08)', grad2: 'rgba(36,193,224,0.05)',
+        panel: '#f3f3f3', window: '#f3f3f3', sidebar: '#eeeeee',
+        surface: '#ffffff', surfaceHover: '#eaeaea', input: '#ffffff',
+        border: '#d6d6d6', borderSubtle: '#e5e5e5',
+        text: '#1a1a1a', textSec: '#5c5c5c', textMuted: '#767676',
+        studioBg: '#e5e5e5', studioBar: '#f5f5f5', studioBorder: '#d4d4d4'
       }
     }
   };
 
+  const BUNDLE_PRESETS = [
+    { id: 'soft-eva',        group: 'eva', label: 'Soft Eva',                 preset: 'soft-eva',        radius: 12, accent: 'violet', perf: 'standard' },
+    { id: 'crisp-graphite',  group: 'eva', label: 'Crisp Graphite',           preset: 'crisp-graphite',  radius: 8,  accent: 'blue',   perf: 'standard' },
+    { id: 'obsidian-sharp',  group: 'eva', label: 'Obsidian Sharp',           preset: 'obsidian-sharp',  radius: 5,  accent: 'cyan',   perf: 'standard' },
+    { id: 'lite-fast',       group: 'eva', labelKey: 'liteBundle', label: 'Lite (Fast)', preset: 'crisp-graphite', radius: 0, accent: 'blue', perf: 'lite' },
+    { id: 'adwaita-modern',  group: 'os',  label: 'GNOME / Adwaita 1.9',      preset: 'adwaita-modern',  radius: 15, accent: 'blue',   perf: 'standard' },
+    { id: 'adwaita-classic', group: 'os',  label: 'GNOME / Adwaita Classic',  preset: 'adwaita-classic', radius: 12, accent: 'blue',   perf: 'standard' },
+    { id: 'macos-dark',      group: 'os',  label: 'macOS',                    preset: 'macos-dark',      radius: 20, accent: 'blue',   perf: 'standard' },
+    { id: 'windows-11',      group: 'os',  label: 'Windows 11',               preset: 'windows-11',      radius: 8,  accent: 'blue',   perf: 'standard' }
+  ];
+
+  const I18N = {
+    en: {
+      pageTitle: 'EvaDesktop Studio — Interactive Theme Configurator for GNOME',
+      brandSub: 'GNOME Theme Studio',
+      viewDesktop: 'Desktop',
+      viewCompare: 'Compare all 7',
+      modeDark: 'Dark',
+      modeLight: 'Light',
+      whatChanges: 'What changes',
+      copyCli: 'Copy CLI',
+      copied: 'Copied!',
+      applySystem: 'Apply to System',
+      applying: 'Applying…',
+      applied: 'Applied!',
+      resetSystem: 'Reset',
+      resetConfirm: 'Confirm reset?',
+      cfgPreset: 'Preset',
+      modified: 'modified',
+      resetShort: 'reset',
+      cfgPalette: 'Palette & Surface',
+      groupEva: 'Eva Originals',
+      groupEvaDot: 'Eva Originals',
+      groupOs: 'OS References',
+      cfgRadius: 'Corners (Window Radius)',
+      expGtk4: 'experimental in GTK4',
+      cfgAccent: 'Accent',
+      cfgPerf: 'Performance',
+      perfLite: 'Lite',
+      perfHintStd: 'Soft shadows · smooth 120ms transitions',
+      perfHintLite: 'Zero shadows · 0ms transitions · built for older hardware',
+      shortcutLabel: 'Dark/Light:',
+      qsOff: 'Off',
+      qsNightLight: 'Night Light',
+      qsMode: 'Mode',
+      filesTitle: 'Files',
+      sideHome: 'Home',
+      sideDocs: 'Documents',
+      sideDownloads: 'Downloads',
+      sideTrash: 'Trash',
+      selectedLabel: 'Selected:',
+      itemsMeta: '8 items · 42 KB',
+      mdList: [
+        'Unified tokens → <span class="md-code">GTK4</span>, <span class="md-code">Shell</span> &amp; <span class="md-code">Ptyxis</span>',
+        'Original palettes and OS references: Adwaita, macOS, Win 11',
+        '<strong>Lite</strong> profile: zero shadows and 0ms transitions'
+      ],
+      mdQuote: 'Clarity over clutter — calm lines, crisp contrast, and zero overhead.',
+      btnApply: 'Apply',
+      btnPreview: 'Preview',
+      btnReset: 'Reset',
+      mockInputDark: 'Eva-Dark (focus)',
+      mockInputLight: 'Eva-Light (focus)',
+      pillSaved: 'Saved',
+      tokensTitle: 'Tokens',
+      cmpEvaTitle: 'Eva Originals',
+      cmpOsTitle: 'OS References',
+      openOnDesktop: 'Open on Desktop',
+      cmpNote: 'unified palette for GTK4, Shell &amp; <span style="font-family:var(--font-mono)">Ptyxis</span>.',
+      liteBundle: 'Lite (Fast)',
+      liveChecking: 'live: checking…',
+      liveOffline: 'live: disconnected',
+      liveSystemAdwaita: 'system: Adwaita',
+      liveSystemPrefix: 'system:',
+      liveModeTitle: 'System mode:',
+      toastApplied: (name, accent, r) => `Applied: ${name} · ${accent} · win ${r}px (open GTK windows pick up CSS on restart)`,
+      toastApplyErr: msg => `Apply failed: ${msg}`,
+      toastResetOk: 'System reverted to default Adwaita',
+      toastResetErr: msg => `Reset failed: ${msg}`,
+      radDetailSub: (card, ctrl, pop) => `cards ${card}px · buttons ${ctrl}px · popups ${pop}px`,
+      perfBadgeStd: 'perf: standard (120ms · shadows)',
+      perfBadgeLite: 'perf: lite (0ms · no shadow)',
+      termPerfStd: 'standard profile: subtle shadows · transitions: 120ms',
+      termPerfLite: 'lite profile: box-shadow: none · transitions: 0ms (low-spec ready)',
+      closeLabel: 'Close',
+      radiiOs: {
+        0: 'Square · Lite / tiling',
+        5: 'Sharp · IDE / Obsidian Sharp',
+        8: 'Windows 11 (Fluent 2) · Crisp Graphite',
+        10: 'macOS 15 (Sequoia)',
+        12: 'Adwaita Classic (1.0–1.5) · Soft Eva',
+        15: 'Adwaita Modern (libadwaita 1.6–1.9)',
+        20: 'macOS (20px soft corners)'
+      },
+      taglines: {
+        'soft-eva': 'Balanced slate-indigo with subtle warmth',
+        'crisp-graphite': 'Neutral graphite clarity',
+        'obsidian-sharp': 'Deep neutral dark with crisp edges',
+        'adwaita-modern': 'Modern GNOME (libadwaita 1.6–1.9, cool slate)',
+        'adwaita-classic': 'Classic GNOME (libadwaita 1.0–1.5, neutral gray)',
+        'macos-dark': 'Apple graphite (NSColor #1e1e1e, soft 20px corners)',
+        'windows-11': 'Fluent 2 / Mica (layered surfaces, crisp 8px corners)'
+      },
+      info: {
+        preset: {
+          title: 'Preset Bundles',
+          note: 'Picking a bundle sets palette, window radius, accent, and performance together. Any control below can still be tweaked — the preset will show as “modified”.',
+          rows: [
+            ['Soft Eva', 'Slate-indigo, 12px, Violet, Standard'],
+            ['Crisp Graphite', 'Neutral graphite, 8px, Blue, Standard'],
+            ['Obsidian Sharp', 'Deep #141414, 5px, Cyan, Standard'],
+            ['Lite (Fast)', 'Graphite, 0px, Blue, zero shadows &amp; transitions'],
+            ['Adwaita 1.9', 'Modern GNOME / libadwaita (15px)'],
+            ['Adwaita Classic', 'Neutral gray GNOME (12px)'],
+            ['macOS', 'NSColor #1e1e1e + soft 20px corners'],
+            ['Windows 11', 'Fluent 2 / Mica base #202020 + 8px']
+          ]
+        },
+        palette: {
+          title: 'Palette &amp; Window Surface',
+          note: 'Clicking a row changes only colors, keeping your radius, accent, and performance profile. Dark bases ordered deepest to lightest:',
+          rows: [
+            ['#141414', '<span class="sw" style="background:#141414"></span>Obsidian Sharp (neutral obsidian)'],
+            ['#1b1c22', '<span class="sw" style="background:#1b1c22"></span>Soft Eva (slate-indigo)'],
+            ['#1c1c1f', '<span class="sw" style="background:#1c1c1f"></span>Crisp Graphite (neutral graphite)'],
+            ['#1e1e1e', '<span class="sw" style="background:#1e1e1e"></span>macOS (NSColor window background)'],
+            ['#202020', '<span class="sw" style="background:#202020"></span>Windows 11 (Fluent 2 / Mica)'],
+            ['#222226', '<span class="sw" style="background:#222226"></span>Adwaita Modern (libadwaita 1.6–1.9)'],
+            ['#242424', '<span class="sw" style="background:#242424"></span>Adwaita Classic (libadwaita 1.0–1.5)']
+          ]
+        },
+        radius: {
+          title: 'Corners — Window Radius',
+          note: 'The number sets the outer window <code>--window-radius</code> in pixels. Cards, buttons, popovers, and folder icons scale concentrically.',
+          rows: [
+            ['0px', 'Strict square — Lite / tiling'],
+            ['5px', 'Compact engineering look (Obsidian Sharp)'],
+            ['8px', 'Windows 11 (Fluent 2) · Crisp Graphite'],
+            ['10px', 'macOS 15 (Sequoia)'],
+            ['12px', 'Adwaita Classic (1.0–1.5) · Soft Eva'],
+            ['15px', 'Adwaita Modern (libadwaita 1.6–1.9)'],
+            ['20px', 'Soft modern corners (experimental in GTK4)']
+          ]
+        },
+        perf: {
+          title: 'Performance Profile',
+          note: 'Controls shadows and animations across GTK, popovers, and GNOME Shell without changing colors.',
+          rows: [
+            ['Standard', 'Soft shadows and smooth 100–120ms transitions.'],
+            ['Lite', 'Zero shadows (box-shadow: none), 0ms transitions, crisp 1px borders — ideal for older hardware and battery life.']
+          ]
+        }
+      },
+      targetsTitle: 'What changes in your system',
+      targetsNoteLive: 'Live status from <code>eva-theme</code>. Other apps (browsers, code editors, terminals other than Ptyxis) are never touched.',
+      targetsFootLive: '<strong>Reset</strong> (or <code>eva-theme reset</code>) restores default Adwaita, reverts Ptyxis to <code>gnome</code>, and restores any backed-up custom <code>gtk.css</code> (<code>.pre-eva.bak</code>).',
+      targetsNoteOffline: 'Offline preview — run <code>eva-theme studio</code> locally to inspect live paths and system statuses.',
+      targetsFootOffline: '<strong>eva-theme reset</strong> restores default Adwaita and automatically restores pre-existing custom <code>gtk.css</code> files from <code>.pre-eva.bak</code>.',
+      targetsFallback: [
+        ['GTK4 / Libadwaita', '~/.config/gtk-4.0/gtk.css (Light + Dark)'],
+        ['GTK3', '~/.config/gtk-3.0/gtk.css + adw-gtk3(-dark)'],
+        ['GNOME Shell', '~/.local/share/themes/Eva-Dark (+ Eva-Light cached)'],
+        ['Ptyxis', '~/.local/share/org.gnome.Ptyxis/palettes/eva.palette'],
+        ['omawrite (opt.)', '~/.local/state/omarchy/current/theme/colors.toml'],
+        ['Eva-Icons', '~/.local/share/icons/Eva-Icons (SVG folders over Adwaita)'],
+        ['GNOME / NTS', 'accent-color, color-scheme, sunrise/sunset hooks']
+      ],
+      targetDetail(key, p, fallback) {
+        const bak = p.has_backup ? ' · backup saved' : '';
+        const gtkSuf = p.gtk_theme ? ` · gtk-theme: ${p.gtk_theme}` : '';
+        switch (key) {
+          case 'gtk4_active': return `Eva CSS (Light + Dark)${bak}`;
+          case 'gtk4_external': return 'custom file (backed up on apply)';
+          case 'gtk4_inactive': return 'not created yet';
+          case 'gtk3_active': return `Eva CSS${gtkSuf}${bak}`;
+          case 'gtk3_external': return `custom file${gtkSuf}`;
+          case 'gtk3_inactive': return `not created yet${gtkSuf}`;
+          case 'shell_skipped': return 'user-theme schema not found — skipped';
+          case 'shell_active': return `user-theme: ${p.shell_name} (+ Eva-Light cached)`;
+          case 'shell_inactive': return `user-theme: ${p.shell_name || 'unset'}`;
+          case 'ptyxis_skipped': return 'default profile not found — skipped';
+          case 'ptyxis_active': return `palette: ${p.palette || 'eva'} (profile ${p.profile})`;
+          case 'ptyxis_external': return `custom file · palette: ${p.palette || 'default'}`;
+          case 'ptyxis_inactive': return `palette: ${p.palette || 'default'} (profile ${p.profile})`;
+          case 'omawrite_skipped': return 'not installed — skipped';
+          case 'omawrite_active': return 'colors.toml (hot-reload)';
+          case 'omawrite_external': return 'custom file (untouched on reset)';
+          case 'omawrite_inactive': return 'not created yet';
+          case 'icons_status': return `${p.count} SVG folders · icon-theme: ${p.icon_theme || 'unset'}`;
+          case 'gnome_status': return `accent: ${p.accent || '?'} · scheme: ${p.scheme || '?'}`;
+          case 'nts_skipped': return 'not installed — skipped';
+          case 'nts_active': return 'sunrise/sunset hooks enabled';
+          case 'nts_inactive': return 'disabled';
+          default: return fallback || '';
+        }
+      }
+    },
+    uk: {
+      pageTitle: 'EvaDesktop Studio — Інтерактивний редактор тем для GNOME',
+      brandSub: 'Студія тем GNOME',
+      viewDesktop: 'Робочий стіл',
+      viewCompare: 'Порівняти всі 7',
+      modeDark: 'Ніч',
+      modeLight: 'День',
+      whatChanges: 'Що змінюється',
+      copyCli: 'Копіювати CLI',
+      copied: 'Скопійовано!',
+      applySystem: 'Застосувати в системі',
+      applying: 'Застосовую…',
+      applied: 'Застосовано!',
+      resetSystem: 'Скинути',
+      resetConfirm: 'Точно скинути?',
+      cfgPreset: 'Пресет',
+      modified: 'змінено',
+      resetShort: 'скинути',
+      cfgPalette: 'Палітра та фон',
+      groupEva: 'Авторські (Eva)',
+      groupEvaDot: 'Авторські · Eva',
+      groupOs: 'Еталони ОС',
+      cfgRadius: 'Кути (радіус вікна)',
+      expGtk4: 'експерим. у GTK4',
+      cfgAccent: 'Акцент',
+      cfgPerf: 'Продуктивність',
+      perfLite: 'Легкий (Lite)',
+      perfHintStd: 'М’які тіні · плавні переходи 120ms',
+      perfHintLite: 'Нуль тіней · 0ms переходи · для слабкого ПК',
+      shortcutLabel: 'День/ніч:',
+      qsOff: 'Вимк',
+      qsNightLight: 'Нічне світло',
+      qsMode: 'Режим',
+      filesTitle: 'Файли',
+      sideHome: 'Дім',
+      sideDocs: 'Документи',
+      sideDownloads: 'Завантаження',
+      sideTrash: 'Кошик',
+      selectedLabel: 'Вибрано:',
+      itemsMeta: '8 елементів · 42 КБ',
+      mdList: [
+        'Єдині токени → <span class="md-code">GTK4</span>, <span class="md-code">Shell</span> і <span class="md-code">Ptyxis</span>',
+        'Авторські теми та еталони ОС: Adwaita, macOS, Win 11',
+        'Профіль <strong>Lite</strong>: нуль тіней і переходів для слабкого ПК'
+      ],
+      mdQuote: 'Краса — не в надмірностях, а в ясності, контрасті й спокійних лініях.',
+      btnApply: 'Застосувати',
+      btnPreview: 'Прев’ю',
+      btnReset: 'Скинути',
+      mockInputDark: 'Eva-Dark (фокус)',
+      mockInputLight: 'Eva-Light (фокус)',
+      pillSaved: 'Збережено',
+      tokensTitle: 'Токени',
+      cmpEvaTitle: 'Авторські теми (Eva)',
+      cmpOsTitle: 'Еталони ОС',
+      openOnDesktop: 'Відкрити на столі',
+      cmpNote: 'єдина палітра для GTK4, Shell і <span style="font-family:var(--font-mono)">Ptyxis</span>.',
+      liteBundle: 'Легкий (Lite)',
+      liveChecking: 'live: перевірка…',
+      liveOffline: 'live: немає зв’язку',
+      liveSystemAdwaita: 'система: Adwaita',
+      liveSystemPrefix: 'система:',
+      liveModeTitle: 'Режим системи:',
+      toastApplied: (name, accent, r) => `Застосовано: ${name} · ${accent} · win ${r}px (відкриті GTK-вікна підхоплять CSS після перезапуску)`,
+      toastApplyErr: msg => `Помилка застосування: ${msg}`,
+      toastResetOk: 'Систему повернуто до стандартної Adwaita',
+      toastResetErr: msg => `Помилка скидання: ${msg}`,
+      radDetailSub: (card, ctrl, pop) => `картки ${card}px · кнопки ${ctrl}px · попапи ${pop}px`,
+      perfBadgeStd: 'perf: standard (120ms · shadows)',
+      perfBadgeLite: 'perf: lite (0ms · no shadow)',
+      termPerfStd: 'standard profile: subtle shadows · transitions: 120ms',
+      termPerfLite: 'lite profile: box-shadow: none · transitions: 0ms (low-spec ready)',
+      closeLabel: 'Закрити',
+      radiiOs: {
+        0: 'Квадрат · Lite / тайлінг',
+        5: 'Гострий · IDE / Obsidian Sharp',
+        8: 'Windows 11 (Fluent 2) · Crisp Graphite',
+        10: 'macOS 15 (Sequoia)',
+        12: 'Adwaita Classic (1.0–1.5) · Soft Eva',
+        15: 'Adwaita Modern (libadwaita 1.6–1.9)',
+        20: 'macOS (м’які кути 20px)'
+      },
+      taglines: {
+        'soft-eva': 'Збалансований слейт-індиго з м’якою теплотою',
+        'crisp-graphite': 'Нейтральний графіт і чіткість',
+        'obsidian-sharp': 'Глибокий темний з гострими гранями',
+        'adwaita-modern': 'Сучасний GNOME (libadwaita 1.6–1.9, холодний слейт)',
+        'adwaita-classic': 'Класичний GNOME (libadwaita 1.0–1.5, нейтральний сірий)',
+        'macos-dark': 'Графіт Apple (NSColor #1e1e1e, м’які кути 20px)',
+        'windows-11': 'Fluent 2 / Mica (шаруваті поверхні, кути 8px)'
+      },
+      info: {
+        preset: {
+          title: 'Готовий пресет',
+          note: 'Вибір пресету разом виставляє палітру, радіус вікна, акцент і профіль швидкості. Будь-який параметр можна підкрутити вручну — пресет позначиться як «змінено».',
+          rows: [
+            ['Soft Eva', 'Слейт-індиго, 12px, Violet, Standard'],
+            ['Crisp Graphite', 'Нейтральний графіт, 8px, Blue, Standard'],
+            ['Obsidian Sharp', 'Глибокий #141414, 5px, Cyan, Standard'],
+            ['Легкий (Lite)', 'Графіт, 0px, Blue, без тіней і анімацій'],
+            ['Adwaita 1.9', 'Сучасний GNOME / libadwaita (15px)'],
+            ['Adwaita Classic', 'Нейтральний сірий GNOME (12px)'],
+            ['macOS', 'NSColor #1e1e1e + м’які кути 20px'],
+            ['Windows 11', 'Fluent 2 / Mica база #202020 + 8px']
+          ]
+        },
+        palette: {
+          title: 'Палітра та фон вікон',
+          note: 'Клік по рядку змінює лише кольори, зберігаючи кути, акцент і швидкість. Темні фони від найглибшого до найсвітлішого:',
+          rows: [
+            ['#141414', '<span class="sw" style="background:#141414"></span>Obsidian Sharp (глибокий чорний)'],
+            ['#1b1c22', '<span class="sw" style="background:#1b1c22"></span>Soft Eva (слейт-індиго)'],
+            ['#1c1c1f', '<span class="sw" style="background:#1c1c1f"></span>Crisp Graphite (нейтральний графіт)'],
+            ['#1e1e1e', '<span class="sw" style="background:#1e1e1e"></span>macOS (NSColor фон вікна)'],
+            ['#202020', '<span class="sw" style="background:#202020"></span>Windows 11 (Fluent 2 / Mica)'],
+            ['#222226', '<span class="sw" style="background:#222226"></span>Adwaita Modern (libadwaita 1.6–1.9)'],
+            ['#242424', '<span class="sw" style="background:#242424"></span>Adwaita Classic (libadwaita 1.0–1.5)']
+          ]
+        },
+        radius: {
+          title: 'Кути — радіус вікна',
+          note: 'Число задає <code>--window-radius</code> зовнішнього вікна в пікселях. Картки, кнопки, попапи й папки масштабуються концентрично.',
+          rows: [
+            ['0px', 'Строгий квадрат — Lite / тайлінг'],
+            ['5px', 'Компактний інженерний стиль (Obsidian Sharp)'],
+            ['8px', 'Windows 11 (Fluent 2) · Crisp Graphite'],
+            ['10px', 'macOS 15 (Sequoia)'],
+            ['12px', 'Adwaita Classic (1.0–1.5) · Soft Eva'],
+            ['15px', 'Adwaita Modern (libadwaita 1.6–1.9)'],
+            ['20px', 'М’які сучасні кути (експериментально в GTK4)']
+          ]
+        },
+        perf: {
+          title: 'Профіль продуктивності',
+          note: 'Керує тінями й анімаціями у GTK, попапах і GNOME Shell без зміни кольорів.',
+          rows: [
+            ['Standard', 'М’які тіні та плавні переходи (100–120ms).'],
+            ['Lite', 'Нуль тіней (box-shadow: none), 0ms переходи, чіткі 1px-рамки — для слабкого ПК й економії батареї.']
+          ]
+        }
+      },
+      targetsTitle: 'Що змінюється в системі',
+      targetsNoteLive: 'Фактичний статус із <code>eva-theme</code>. Інші застосунки (браузери, редактори коду, сторонні термінали) не зачіпаються.',
+      targetsFootLive: '<strong>Скинути</strong> (або <code>eva-theme reset</code>) повертає стандартну Adwaita, палітру <code>gnome</code> у Ptyxis і відновлює ваш попередній <code>gtk.css</code> із <code>.pre-eva.bak</code>.',
+      targetsNoteOffline: 'Автономне прев’ю — запустіть <code>eva-theme studio</code>, щоб бачити реальні шляхи та живі статуси системи.',
+      targetsFootOffline: '<strong>eva-theme reset</strong> повертає заводську Adwaita й автоматично відновлює власний <code>gtk.css</code> із <code>.pre-eva.bak</code>.',
+      targetsFallback: [
+        ['GTK4 / Libadwaita', '~/.config/gtk-4.0/gtk.css (День + Ніч)'],
+        ['GTK3', '~/.config/gtk-3.0/gtk.css + adw-gtk3(-dark)'],
+        ['GNOME Shell', '~/.local/share/themes/Eva-Dark (+ Eva-Light у кеші)'],
+        ['Ptyxis', '~/.local/share/org.gnome.Ptyxis/palettes/eva.palette'],
+        ['omawrite (опц.)', '~/.local/state/omarchy/current/theme/colors.toml'],
+        ['Eva-Icons', '~/.local/share/icons/Eva-Icons (SVG-папки поверх Adwaita)'],
+        ['GNOME / NTS', 'accent-color, color-scheme, хуки sunrise/sunset']
+      ],
+      targetDetail(key, p, fallback) {
+        const bak = p.has_backup ? ' · бекап збережено' : '';
+        const gtkSuf = p.gtk_theme ? ` · gtk-theme: ${p.gtk_theme}` : '';
+        switch (key) {
+          case 'gtk4_active': return `Eva CSS (День + Ніч)${bak}`;
+          case 'gtk4_external': return 'сторонній файл (збережеться в бекап)';
+          case 'gtk4_inactive': return 'файл ще не створено';
+          case 'gtk3_active': return `Eva CSS${gtkSuf}${bak}`;
+          case 'gtk3_external': return `сторонній файл${gtkSuf}`;
+          case 'gtk3_inactive': return `файл ще не створено${gtkSuf}`;
+          case 'shell_skipped': return 'схему user-theme не знайдено — пропустить';
+          case 'shell_active': return `user-theme: ${p.shell_name} (+ Eva-Light у кеші)`;
+          case 'shell_inactive': return `user-theme: ${p.shell_name || 'не обрана'}`;
+          case 'ptyxis_skipped': return 'профіль за замовчуванням не знайдено — пропустить';
+          case 'ptyxis_active': return `палітра: ${p.palette || 'eva'} (профіль ${p.profile})`;
+          case 'ptyxis_external': return `сторонній файл · палітра: ${p.palette || 'типова'}`;
+          case 'ptyxis_inactive': return `палітра: ${p.palette || 'типова'} (профіль ${p.profile})`;
+          case 'omawrite_skipped': return 'не встановлено — пропустить';
+          case 'omawrite_active': return 'colors.toml (hot-reload)';
+          case 'omawrite_external': return 'сторонній файл (не видаляється)';
+          case 'omawrite_inactive': return 'файл ще не створено';
+          case 'icons_status': return `${p.count} SVG-папок · icon-theme: ${p.icon_theme || 'не задана'}`;
+          case 'gnome_status': return `accent: ${p.accent || '?'} · scheme: ${p.scheme || '?'}`;
+          case 'nts_skipped': return 'не встановлено — пропустить';
+          case 'nts_active': return 'хуки sunrise/sunset активні';
+          case 'nts_inactive': return 'вимкнено';
+          default: return fallback || '';
+        }
+      }
+    },
+    ru: {
+      pageTitle: 'EvaDesktop Studio — Интерактивный редактор тем для GNOME',
+      brandSub: 'Студия тем GNOME',
+      viewDesktop: 'Рабочий стол',
+      viewCompare: 'Сравнить все 7',
+      modeDark: 'Ночь',
+      modeLight: 'День',
+      whatChanges: 'Что меняется',
+      copyCli: 'Копировать CLI',
+      copied: 'Скопировано!',
+      applySystem: 'Применить в системе',
+      applying: 'Применяю…',
+      applied: 'Применено!',
+      resetSystem: 'Откатить',
+      resetConfirm: 'Точно откатить?',
+      cfgPreset: 'Пресет',
+      modified: 'изменён',
+      resetShort: 'сбросить',
+      cfgPalette: 'Палитра и фон',
+      groupEva: 'Авторские (Eva)',
+      groupEvaDot: 'Авторские · Eva',
+      groupOs: 'Эталоны ОС',
+      cfgRadius: 'Углы (радиус окна)',
+      expGtk4: 'эксперим. в GTK4',
+      cfgAccent: 'Акцент',
+      cfgPerf: 'Производительность',
+      perfLite: 'Лёгкий (Lite)',
+      perfHintStd: 'Мягкие тени · плавные переходы 120ms',
+      perfHintLite: 'Ноль теней · 0ms переходы · для слабого ПК',
+      shortcutLabel: 'День/ночь:',
+      qsOff: 'Выкл',
+      qsNightLight: 'Ночной свет',
+      qsMode: 'Режим',
+      filesTitle: 'Файлы',
+      sideHome: 'Дом',
+      sideDocs: 'Документы',
+      sideDownloads: 'Загрузки',
+      sideTrash: 'Корзина',
+      selectedLabel: 'Выбрано:',
+      itemsMeta: '8 элементов · 42 КБ',
+      mdList: [
+        'Единые токены → <span class="md-code">GTK4</span>, <span class="md-code">Shell</span> и <span class="md-code">Ptyxis</span>',
+        'Авторские темы и эталоны ОС: Adwaita, macOS, Win 11',
+        'Профиль <strong>Lite</strong>: ноль теней и переходов для слабого ПК'
+      ],
+      mdQuote: 'Красота — не в излишествах, а в ясности, контрасте и спокойных линиях.',
+      btnApply: 'Применить',
+      btnPreview: 'Превью',
+      btnReset: 'Сбросить',
+      mockInputDark: 'Eva-Dark (фокус)',
+      mockInputLight: 'Eva-Light (фокус)',
+      pillSaved: 'Сохранено',
+      tokensTitle: 'Токены',
+      cmpEvaTitle: 'Авторские темы (Eva)',
+      cmpOsTitle: 'Эталоны ОС',
+      openOnDesktop: 'Открыть на столе',
+      cmpNote: 'единая палитра для GTK4, Shell и <span style="font-family:var(--font-mono)">Ptyxis</span>.',
+      liteBundle: 'Лёгкий (Lite)',
+      liveChecking: 'live: проверка…',
+      liveOffline: 'live: нет связи',
+      liveSystemAdwaita: 'система: Adwaita',
+      liveSystemPrefix: 'система:',
+      liveModeTitle: 'Режим системы:',
+      toastApplied: (name, accent, r) => `Применено: ${name} · ${accent} · win ${r}px (открытые GTK-окна подхватят CSS после перезапуска)`,
+      toastApplyErr: msg => `Ошибка применения: ${msg}`,
+      toastResetOk: 'Система откачена к заводской Adwaita',
+      toastResetErr: msg => `Ошибка отката: ${msg}`,
+      radDetailSub: (card, ctrl, pop) => `карточки ${card}px · кнопки ${ctrl}px · попапы ${pop}px`,
+      perfBadgeStd: 'perf: standard (120ms · shadows)',
+      perfBadgeLite: 'perf: lite (0ms · no shadow)',
+      termPerfStd: 'standard profile: subtle shadows · transitions: 120ms',
+      termPerfLite: 'lite profile: box-shadow: none · transitions: 0ms (low-spec ready)',
+      closeLabel: 'Закрыть',
+      radiiOs: {
+        0: 'Квадрат · Lite / тайлинг',
+        5: 'Острый · IDE / Obsidian Sharp',
+        8: 'Windows 11 (Fluent 2) · Crisp Graphite',
+        10: 'macOS 15 (Sequoia)',
+        12: 'Adwaita Classic (1.0–1.5) · Soft Eva',
+        15: 'Adwaita Modern (libadwaita 1.6–1.9)',
+        20: 'macOS (мягкие углы 20px)'
+      },
+      taglines: {
+        'soft-eva': 'Сбалансированный слейт-индиго с мягкой теплотой',
+        'crisp-graphite': 'Нейтральный графит и чёткость',
+        'obsidian-sharp': 'Глубокий тёмный с острыми гранями',
+        'adwaita-modern': 'Современный GNOME (libadwaita 1.6–1.9, холодный слейт)',
+        'adwaita-classic': 'Классический GNOME (libadwaita 1.0–1.5, нейтральный серый)',
+        'macos-dark': 'Графит Apple (NSColor #1e1e1e, мягкие углы 20px)',
+        'windows-11': 'Fluent 2 / Mica (слоистые поверхности, углы 8px)'
+      },
+      info: {
+        preset: {
+          title: 'Готовый пресет',
+          note: 'Выбор пресета разом выставляет палитру, радиус окна, акцент и профиль скорости. Любой параметр ниже можно подкрутить вручную — пресет пометится как «изменён».',
+          rows: [
+            ['Soft Eva', 'Слейт-индиго, 12px, Violet, Standard'],
+            ['Crisp Graphite', 'Нейтральный графит, 8px, Blue, Standard'],
+            ['Obsidian Sharp', 'Глубокий #141414, 5px, Cyan, Standard'],
+            ['Лёгкий (Lite)', 'Графит, 0px, Blue, без теней и анимаций'],
+            ['Adwaita 1.9', 'Современный GNOME / libadwaita (15px)'],
+            ['Adwaita Classic', 'Нейтральный серый GNOME (12px)'],
+            ['macOS', 'NSColor #1e1e1e + мягкие углы 20px'],
+            ['Windows 11', 'Fluent 2 / Mica база #202020 + 8px']
+          ]
+        },
+        palette: {
+          title: 'Палитра и фон окон',
+          note: 'Клик по строке меняет только цвета, сохраняя углы, акцент и скорость. Тёмные фоны от самых глубоких к самым светлым:',
+          rows: [
+            ['#141414', '<span class="sw" style="background:#141414"></span>Obsidian Sharp (нейтральный чёрный)'],
+            ['#1b1c22', '<span class="sw" style="background:#1b1c22"></span>Soft Eva (слейт-индиго)'],
+            ['#1c1c1f', '<span class="sw" style="background:#1c1c1f"></span>Crisp Graphite (нейтральный графит)'],
+            ['#1e1e1e', '<span class="sw" style="background:#1e1e1e"></span>macOS (NSColor фон окна)'],
+            ['#202020', '<span class="sw" style="background:#202020"></span>Windows 11 (Fluent 2 / Mica)'],
+            ['#222226', '<span class="sw" style="background:#222226"></span>Adwaita Modern (libadwaita 1.6–1.9)'],
+            ['#242424', '<span class="sw" style="background:#242424"></span>Adwaita Classic (libadwaita 1.0–1.5)']
+          ]
+        },
+        radius: {
+          title: 'Углы — радиус окна',
+          note: 'Число задаёт <code>--window-radius</code> внешнего окна в пикселях. Карточки, кнопки, попапы и папки масштабируются концентрически.',
+          rows: [
+            ['0px', 'Строгий квадрат — Lite / тайлинг'],
+            ['5px', 'Компактный инженерный стиль (Obsidian Sharp)'],
+            ['8px', 'Windows 11 (Fluent 2) · Crisp Graphite'],
+            ['10px', 'macOS 15 (Sequoia)'],
+            ['12px', 'Adwaita Classic (1.0–1.5) · Soft Eva'],
+            ['15px', 'Adwaita Modern (libadwaita 1.6–1.9)'],
+            ['20px', 'Мягкие современные углы (экспериментально в GTK4)']
+          ]
+        },
+        perf: {
+          title: 'Профиль производительности',
+          note: 'Влияет на отрисовку окон, поповеров и GNOME Shell без изменения цветов.',
+          rows: [
+            ['Standard', 'Мягкие тени и плавные переходы (100–120ms).'],
+            ['Lite', 'Ноль теней (box-shadow: none), 0ms переходы, чёткие 1px-рамки — для слабого ПК и экономии батареи.']
+          ]
+        }
+      },
+      targetsTitle: 'Что меняется в системе',
+      targetsNoteLive: 'Фактический статус из <code>eva-theme</code>. Остальные приложения (браузеры, редакторы кода, сторонние терминалы) не затрагиваются.',
+      targetsFootLive: '<strong>Откатить</strong> (или <code>eva-theme reset</code>) возвращает стоковую Adwaita, палитру <code>gnome</code> в Ptyxis и восстанавливает ваш прежний <code>gtk.css</code> из <code>.pre-eva.bak</code>.',
+      targetsNoteOffline: 'Автономное превью — запусти <code>eva-theme studio</code>, чтобы видеть реальные пути и живые статусы в системе.',
+      targetsFootOffline: '<strong>eva-theme reset</strong> возвращает заводскую Adwaita и автоматически восстанавливает ваш прежний <code>gtk.css</code> из <code>.pre-eva.bak</code>.',
+      targetsFallback: [
+        ['GTK4 / Libadwaita', '~/.config/gtk-4.0/gtk.css (День + Ночь)'],
+        ['GTK3', '~/.config/gtk-3.0/gtk.css + adw-gtk3(-dark)'],
+        ['GNOME Shell', '~/.local/share/themes/Eva-Dark (+ Eva-Light в кэше)'],
+        ['Ptyxis', '~/.local/share/org.gnome.Ptyxis/palettes/eva.palette'],
+        ['omawrite (опц.)', '~/.local/state/omarchy/current/theme/colors.toml'],
+        ['Eva-Icons', '~/.local/share/icons/Eva-Icons (SVG-папки поверх Adwaita)'],
+        ['GNOME / NTS', 'accent-color, color-scheme, хуки sunrise/sunset']
+      ],
+      targetDetail(key, p, fallback) {
+        const bak = p.has_backup ? ' · бекап сохранён' : '';
+        const gtkSuf = p.gtk_theme ? ` · gtk-theme: ${p.gtk_theme}` : '';
+        switch (key) {
+          case 'gtk4_active': return `Eva CSS (День + Ночь)${bak}`;
+          case 'gtk4_external': return 'сторонний файл (сохранится в бекап)';
+          case 'gtk4_inactive': return 'файл ещё не создан';
+          case 'gtk3_active': return `Eva CSS${gtkSuf}${bak}`;
+          case 'gtk3_external': return `сторонний файл${gtkSuf}`;
+          case 'gtk3_inactive': return `файл ещё не создан${gtkSuf}`;
+          case 'shell_skipped': return 'схема user-theme не найдена — пропустит';
+          case 'shell_active': return `user-theme: ${p.shell_name} (+ Eva-Light в кэше)`;
+          case 'shell_inactive': return `user-theme: ${p.shell_name || 'не выбрана'}`;
+          case 'ptyxis_skipped': return 'профиль по умолчанию не найден — пропустит';
+          case 'ptyxis_active': return `палитра: ${p.palette || 'eva'} (профиль ${p.profile})`;
+          case 'ptyxis_external': return `сторонний файл · палитра: ${p.palette || 'по умолчанию'}`;
+          case 'ptyxis_inactive': return `палитра: ${p.palette || 'по умолчанию'} (профиль ${p.profile})`;
+          case 'omawrite_skipped': return 'не установлен — пропустит';
+          case 'omawrite_active': return 'colors.toml (hot-reload)';
+          case 'omawrite_external': return 'сторонний файл (не удаляется)';
+          case 'omawrite_inactive': return 'файл ещё не создан';
+          case 'icons_status': return `${p.count} SVG-папок · icon-theme: ${p.icon_theme || 'не задана'}`;
+          case 'gnome_status': return `accent: ${p.accent || '?'} · scheme: ${p.scheme || '?'}`;
+          case 'nts_skipped': return 'не установлен — пропустит';
+          case 'nts_active': return 'хуки sunrise/sunset активны';
+          case 'nts_inactive': return 'выключен';
+          default: return fallback || '';
+        }
+      }
+    }
+  };
+
+  function resolveBrowserLang() {
+    const nav = (navigator.language || 'en').toLowerCase();
+    if (nav.startsWith('uk')) return 'uk';
+    if (nav.startsWith('ru')) return 'ru';
+    return 'en';
+  }
+
+  function loadStoredLang() {
+    try {
+      const saved = localStorage.getItem('eva-studio-lang');
+      if (saved === 'en' || saved === 'uk' || saved === 'ru') return saved;
+    } catch {}
+    return 'en';
+  }
+
+  function tr() {
+    return I18N[state.uiLang] || I18N.en;
+  }
+
+  function buildCliCommand() {
+    return `eva-theme apply --preset ${state.preset} --accent ${state.accent} --radius ${state.radius} --perf ${state.perf}`;
+  }
+
   const FILES = [
-    { name: 'eva-shell',    type: 'folder', selected: true },
-    { name: 'gtk-4.0',      type: 'folder' },
-    { name: 'icons',        type: 'folder' },
-    { name: 'omawrite',     type: 'folder' },
-    { name: 'preview.html', type: 'code' },
-    { name: 'tokens.json',  type: 'code' },
-    { name: 'eva-shell.css',type: 'doc' },
-    { name: 'omawrite.qss', type: 'doc' }
+    { name: 'eva-shell',     type: 'folder', selected: true },
+    { name: 'gtk-4.0',       type: 'folder' },
+    { name: 'icons',         type: 'folder' },
+    { name: 'themes',        type: 'folder' },
+    { name: 'preview.html',  type: 'code' },
+    { name: 'tokens.json',   type: 'code' },
+    { name: 'eva-shell.css', type: 'doc' },
+    { name: 'eva.palette',   type: 'doc' }
   ];
 
   const state = {
     view: 'desktop',
     preset: 'crisp-graphite',
+    selectedBundle: 'crisp-graphite',
     mode: 'dark',
-    radius: 6,
+    radius: 8,
     perf: 'standard',
     accent: 'blue',
-    qsOpen: true
+    qsOpen: true,
+    mockLayout: 'EN',
+    uiLang: loadStoredLang()
   };
 
   const root = document.documentElement;
   const desktopFrame = document.getElementById('desktopFrame');
+  const presetDropdown = document.getElementById('presetDropdown');
+  const ddTrigger = document.getElementById('ddTrigger');
+  const ddMenu = document.getElementById('ddMenu');
+  const infoPopover = document.getElementById('infoPopover');
+  let activeInfoKey = null;
+  let activeInfoBtn = null;
+  let liveTargets = null;
+  let lastLiveActive = null;
+  let lastLiveMode = null;
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
 
   function radiusSet(r) {
-    const num = Number(r);
-    return {
-      win: num === 0 ? 0 : Math.min(num + 2, 14),
-      card: num,
-      ctrl: num === 0 ? 0 : Math.max(num - 1, 2),
-      pill: num === 0 ? 0 : (num <= 3 ? 3 : 999),
-      folderRx: num === 0 ? 0 : (num <= 3 ? 1.2 : (num <= 6 ? 2.4 : 4))
-    };
+    const n = Number(r);
+    return RADII_META[n] || RADII_META[8];
+  }
+
+  function bundleLabel(b) {
+    return b.labelKey ? (tr()[b.labelKey] || b.label) : b.label;
+  }
+
+  function findBundleById(id) {
+    return BUNDLE_PRESETS.find(b => b.id === id) || null;
+  }
+
+  function findMatchingBundle() {
+    return BUNDLE_PRESETS.find(b =>
+      b.preset === state.preset &&
+      b.radius === Number(state.radius) &&
+      b.accent === state.accent &&
+      b.perf === state.perf
+    ) || null;
+  }
+
+  function isBundleModified() {
+    const b = findBundleById(state.selectedBundle);
+    if (!b) return false;
+    return !(
+      b.preset === state.preset &&
+      b.radius === Number(state.radius) &&
+      b.accent === state.accent &&
+      b.perf === state.perf
+    );
+  }
+
+  function applyBundle(bundleId) {
+    const b = findBundleById(bundleId);
+    if (!b) return;
+    state.selectedBundle = b.id;
+    state.preset = b.preset;
+    state.radius = b.radius;
+    state.accent = b.accent;
+    state.perf = b.perf;
+    closeDropdown();
+    applyTheme();
   }
 
   function folderSvg(accSolid, accLight, rx, size = 44) {
@@ -1800,10 +3209,245 @@
     </svg>`;
   }
 
+  function renderDropdown() {
+    const t = tr();
+    const current = findBundleById(state.selectedBundle) || BUNDLE_PRESETS[0];
+    const cp = PRESETS[current.preset][state.mode];
+    const ca = ACCENTS[current.accent];
+    const ddSwatch = document.getElementById('ddSwatch');
+    ddSwatch.style.background = `linear-gradient(135deg, ${cp.window} 55%, ${cp.sidebar} 55%)`;
+    document.getElementById('ddSwatchDot').style.background = ca.solid;
+    document.getElementById('ddName').textContent = bundleLabel(current);
+    const perfShort = current.perf === 'lite' ? 'Lite' : 'Standard';
+    document.getElementById('ddMeta').textContent = `${current.radius}px · ${ca.name} · ${perfShort}`;
+
+    const modified = isBundleModified();
+    document.getElementById('bundleModBadge').classList.toggle('hidden-view', !modified);
+    document.getElementById('bundleResetBtn').classList.toggle('hidden-view', !modified);
+
+    const groups = [
+      { key: 'eva', title: t.groupEvaDot },
+      { key: 'os',  title: t.groupOs }
+    ];
+    ddMenu.innerHTML = groups.map(g => {
+      const items = BUNDLE_PRESETS.filter(b => b.group === g.key).map(b => {
+        const bp = PRESETS[b.preset][state.mode];
+        const ba = ACCENTS[b.accent];
+        const active = b.id === state.selectedBundle && !modified ? 'active' : '';
+        const pTag = b.perf === 'lite' ? 'Lite' : 'Standard';
+        return `
+          <button class="dd-option ${active}" type="button" role="option" data-bundle="${b.id}">
+            <span class="dd-swatch" style="background:linear-gradient(135deg, ${bp.window} 55%, ${bp.sidebar} 55%)">
+              <span class="dd-swatch-dot" style="background:${ba.solid}"></span>
+            </span>
+            <span class="dd-main">
+              <div class="dd-opt-title">${bundleLabel(b)}</div>
+              <div class="dd-opt-meta">${b.radius}px · ${ba.name} · ${pTag}</div>
+            </span>
+          </button>
+        `;
+      }).join('');
+      return `<div class="dd-group-label">${g.title}</div>${items}`;
+    }).join('');
+
+    ddMenu.querySelectorAll('[data-bundle]').forEach(btn => {
+      btn.addEventListener('click', () => applyBundle(btn.dataset.bundle));
+    });
+  }
+
+  function renderPaletteLists() {
+    const buildRows = (group) => Object.entries(PRESETS)
+      .filter(([, p]) => p.group === group)
+      .map(([key, p]) => {
+        const pal = p[state.mode];
+        const active = key === state.preset ? 'active' : '';
+        return `
+          <button class="pal-row ${active}" type="button" data-preset="${key}">
+            <span class="pal-swatches">
+              <span style="background:${pal.window}"></span>
+              <span style="background:${pal.sidebar}"></span>
+              <span style="background:${pal.surface}"></span>
+            </span>
+            <span class="pal-name">${p.name}</span>
+            <span class="pal-hex">${pal.window}</span>
+          </button>
+        `;
+      }).join('');
+
+    document.getElementById('paletteListEva').innerHTML = buildRows('eva');
+    document.getElementById('paletteListOs').innerHTML = buildRows('os');
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.preset = btn.dataset.preset;
+        const match = findMatchingBundle();
+        if (match) state.selectedBundle = match.id;
+        applyTheme();
+      });
+    });
+  }
+
+  function closeDropdown() {
+    presetDropdown.classList.remove('open');
+    ddTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeInfoPopover() {
+    infoPopover.classList.remove('open', 'wide');
+    document.querySelectorAll('[data-info]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    activeInfoKey = null;
+    activeInfoBtn = null;
+  }
+
+  function renderTargetsPopoverHtml() {
+    const t = tr();
+    if (Array.isArray(liveTargets)) {
+      const rows = liveTargets.map(item => {
+        const st = ['active', 'inactive', 'skipped', 'external'].includes(item.status) ? item.status : 'inactive';
+        const detailText = t.targetDetail(item.detail_key, item.detail_params || {}, item.detail);
+        return `
+          <tr>
+            <td>
+              <div class="tgt-row-name">
+                <span class="tgt-dot ${st}" title="${escapeHtml(st)}"></span>
+                <span>${escapeHtml(item.name)}</span>
+              </div>
+            </td>
+            <td>
+              <div class="tgt-detail">${escapeHtml(detailText)}</div>
+              <div class="tgt-path">${escapeHtml(item.path)}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      return `
+        <div class="info-pop-head">
+          <div class="info-pop-title">${t.targetsTitle} <span class="info-pop-source">live</span></div>
+          <button class="info-pop-close" type="button" aria-label="${escapeHtml(t.closeLabel)}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <p class="info-pop-note">${t.targetsNoteLive}</p>
+        <table class="info-table">${rows}</table>
+        <div class="info-pop-foot">${t.targetsFootLive}</div>
+      `;
+    }
+
+    const fallbackRows = t.targetsFallback.map(([k, v]) => `<tr><td class="k">${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join('');
+    return `
+      <div class="info-pop-head">
+        <div class="info-pop-title">${t.targetsTitle} <span class="info-pop-source">offline</span></div>
+        <button class="info-pop-close" type="button" aria-label="${escapeHtml(t.closeLabel)}">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="info-pop-note">${t.targetsNoteOffline}</p>
+      <table class="info-table">${fallbackRows}</table>
+      <div class="info-pop-foot">${t.targetsFootOffline}</div>
+    `;
+  }
+
+  function positionInfoPopover(btnEl) {
+    const rect = btnEl.getBoundingClientRect();
+    const popRect = infoPopover.getBoundingClientRect();
+    let left;
+    let top;
+    if (rect.top < 80) {
+      left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, rect.right - popRect.width));
+      top = rect.bottom + 8;
+    } else {
+      left = rect.right + 10;
+      if (left + popRect.width > window.innerWidth - 12) {
+        left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, rect.left));
+      }
+      top = rect.top - 10;
+    }
+    if (top + popRect.height > window.innerHeight - 12) {
+      top = Math.max(12, window.innerHeight - popRect.height - 12);
+    }
+    infoPopover.style.left = `${left}px`;
+    infoPopover.style.top = `${top}px`;
+  }
+
+  function openInfoPopover(key, btnEl, forceRefresh = false) {
+    if (!forceRefresh && activeInfoKey === key) {
+      closeInfoPopover();
+      return;
+    }
+    const t = tr();
+
+    if (key === 'targets') {
+      activeInfoKey = key;
+      activeInfoBtn = btnEl;
+      document.querySelectorAll('[data-info]').forEach(b => b.setAttribute('aria-expanded', String(b === btnEl)));
+      infoPopover.classList.add('wide');
+      infoPopover.innerHTML = renderTargetsPopoverHtml();
+      infoPopover.querySelector('.info-pop-close').addEventListener('click', closeInfoPopover);
+      infoPopover.classList.add('open');
+      positionInfoPopover(btnEl);
+      return;
+    }
+
+    const info = t.info[key];
+    if (!info) return;
+    activeInfoKey = key;
+    activeInfoBtn = btnEl;
+    document.querySelectorAll('[data-info]').forEach(b => b.setAttribute('aria-expanded', String(b === btnEl)));
+    infoPopover.classList.remove('wide');
+
+    const rowsHtml = info.rows.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('');
+    infoPopover.innerHTML = `
+      <div class="info-pop-head">
+        <div class="info-pop-title">${info.title}</div>
+        <button class="info-pop-close" type="button" aria-label="${escapeHtml(t.closeLabel)}">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="info-pop-note">${info.note}</p>
+      <table class="info-table">${rowsHtml}</table>
+    `;
+    infoPopover.querySelector('.info-pop-close').addEventListener('click', closeInfoPopover);
+    infoPopover.classList.add('open');
+    positionInfoPopover(btnEl);
+  }
+
+  function applyStaticTranslations() {
+    const t = tr();
+    document.documentElement.lang = state.uiLang;
+    document.title = t.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (typeof t[k] === 'string') {
+        el.textContent = t[k];
+      }
+    });
+    const mdList = document.getElementById('mdList');
+    if (mdList) {
+      mdList.innerHTML = t.mdList.map(line => `<li>${line}</li>`).join('');
+    }
+    const mockInput = document.getElementById('mockInput');
+    if (mockInput) {
+      mockInput.value = state.mode === 'dark' ? t.mockInputDark : t.mockInputLight;
+    }
+    document.querySelectorAll('[data-ui-lang]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.uiLang === state.uiLang);
+    });
+    const liveBadge = document.getElementById('badgeLiveState');
+    if (liveBadge && lastLiveMode !== null) {
+      if (lastLiveActive && lastLiveActive.preset && lastLiveActive.accent !== undefined) {
+        liveBadge.textContent = `${t.liveSystemPrefix} ${lastLiveActive.preset} · ${lastLiveActive.accent} · ${lastLiveActive.radius}px`;
+      } else {
+        liveBadge.textContent = t.liveSystemAdwaita;
+      }
+      liveBadge.title = `${t.liveModeTitle} ${lastLiveMode}`;
+    }
+  }
+
   function applyTheme() {
-    const p = PRESETS[state.preset];
+    const t = tr();
+    const p = PRESETS[state.preset] || PRESETS['crisp-graphite'];
     const pal = p[state.mode];
-    const acc = ACCENTS[state.accent];
+    const acc = ACCENTS[state.accent] || ACCENTS.blue;
     const tc = TERM_COLORS[state.mode];
     const rad = radiusSet(state.radius);
     const isLite = state.perf === 'lite';
@@ -1845,6 +3489,7 @@
     root.style.setProperty('--r-window', rad.win + 'px');
     root.style.setProperty('--r-card', rad.card + 'px');
     root.style.setProperty('--r-control', rad.ctrl + 'px');
+    root.style.setProperty('--r-pop', rad.pop + 'px');
     root.style.setProperty('--r-pill', rad.pill + 'px');
 
     if (isLite) {
@@ -1867,34 +3512,47 @@
       desktopFrame.classList.remove('lite-mode');
     }
 
-    // Update active buttons
+    applyStaticTranslations();
+
+    // Update active controls
     document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
-    document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === state.preset));
     document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
     document.querySelectorAll('[data-radius]').forEach(b => b.classList.toggle('active', Number(b.dataset.radius) === Number(state.radius)));
     document.querySelectorAll('[data-perf]').forEach(b => b.classList.toggle('active', b.dataset.perf === state.perf));
     document.querySelectorAll('[data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === state.accent));
 
+    // Radius details
+    document.getElementById('radDetailTitle').textContent = `${rad.win}px — ${t.radiiOs[rad.win] || ''}`;
+    document.getElementById('radDetailSub').textContent = t.radDetailSub(rad.card, rad.ctrl, rad.pop);
+    document.getElementById('radExpBadge').classList.toggle('hidden-view', !rad.experimental);
+    document.getElementById('perfHint').textContent = isLite ? t.perfHintLite : t.perfHintStd;
+
     // Views
     document.getElementById('viewDesktop').classList.toggle('hidden-view', state.view !== 'desktop');
     document.getElementById('viewCompare').classList.toggle('hidden-view', state.view !== 'compare');
 
-    // Quick settings state
+    // Quick settings & mock layout
     document.getElementById('quickSettings').classList.toggle('hidden', !state.qsOpen);
     document.getElementById('trayTrigger').classList.toggle('active', state.qsOpen);
-    document.getElementById('qsThemeLabel').textContent = state.mode === 'dark' ? 'Ночь' : 'День';
+    document.getElementById('qsThemeLabel').textContent = state.mode === 'dark' ? t.modeDark : t.modeLight;
+    document.getElementById('lngBadge').textContent = state.mockLayout;
 
-    // Meta badges & terminal lines
-    document.getElementById('presetSummary').textContent = `${p.name} — ${p.tagline}`;
-    document.getElementById('badgeRadius').textContent = `radius: ${state.radius}px (win ${rad.win}px)`;
+    // Meta badges & CLI command
+    const cliCmd = buildCliCommand();
+    const copyCliBtn = document.getElementById('copyCliBtn');
+    if (copyCliBtn) copyCliBtn.title = cliCmd;
+
+    document.getElementById('presetSummary').textContent = `${p.name} — ${t.taglines[state.preset] || ''}`;
+    document.getElementById('badgeRadius').textContent = `win ${rad.win}px · card ${rad.card}px · ctrl ${rad.ctrl}px`;
     const perfBadge = document.getElementById('badgePerf');
-    perfBadge.textContent = isLite ? 'perf: lite (0ms · no shadow)' : 'perf: standard (120ms · shadows)';
+    perfBadge.textContent = isLite ? t.perfBadgeLite : t.perfBadgeStd;
     perfBadge.classList.toggle('perf-lite', isLite);
     document.getElementById('badgeSource').textContent = `base: ${p.source}`;
-    document.getElementById('termCmd').textContent = `eva-theme apply --preset ${state.preset} --accent ${state.accent} --radius ${state.radius} --perf ${state.perf}`;
-    document.getElementById('termPerfLine').textContent = isLite
-      ? 'lite profile: box-shadow: none · transitions: 0ms (Dell 3180 ready)'
-      : 'standard profile: subtle shadows · transitions: 120ms';
+    document.getElementById('termCmd').textContent = cliCmd;
+    document.getElementById('termPerfLine').textContent = isLite ? t.termPerfLite : t.termPerfStd;
+
+    renderDropdown();
+    renderPaletteLists();
 
     // Render Files grid with live SVG folder icons
     const filesGrid = document.getElementById('filesGrid');
@@ -1910,17 +3568,22 @@
       el.addEventListener('click', () => {
         const idx = Number(el.dataset.fileIdx);
         FILES.forEach((f, i) => { f.selected = i === idx; });
-        filesGrid.querySelectorAll('.file-tile').forEach((t, i) => t.classList.toggle('selected', i === idx));
-        const st = document.querySelector('.files-status strong');
+        filesGrid.querySelectorAll('.file-tile').forEach((tEl, i) => tEl.classList.toggle('selected', i === idx));
+        const st = document.getElementById('selectedFileName');
         if (st) st.textContent = FILES[idx].name;
       });
     });
 
     renderInspector(pal, acc);
     renderCompare();
+
+    if (activeInfoKey && activeInfoBtn) {
+      openInfoPopover(activeInfoKey, activeInfoBtn, true);
+    }
   }
 
   function renderInspector(pal, acc) {
+    const t = tr();
     const tokens = [
       ['Window',  pal.window],
       ['Sidebar', pal.sidebar],
@@ -1932,8 +3595,8 @@
       ['Solid',   acc.solid]
     ];
     const insp = document.getElementById('tokenInspector');
-    insp.innerHTML = `<span class="inspector-title">Токены</span>` + tokens.map(([n, hex]) => `
-      <button class="swatch" type="button" data-hex="${hex}" title="Клик — скопировать ${hex}">
+    insp.innerHTML = `<span class="inspector-title">${t.tokensTitle}</span>` + tokens.map(([n, hex]) => `
+      <button class="swatch" type="button" data-hex="${hex}" title="${hex}">
         <span class="swatch-color" style="background:${hex}"></span>
         <span class="swatch-meta">
           <span class="swatch-name">${n}</span>
@@ -1947,125 +3610,208 @@
         try { await navigator.clipboard.writeText(btn.dataset.hex); } catch {}
         const hexEl = btn.querySelector('.swatch-hex');
         const orig = hexEl.textContent;
-        hexEl.textContent = 'copied!';
+        hexEl.textContent = t.copied;
         setTimeout(() => { hexEl.textContent = orig; }, 700);
       });
     });
   }
 
-  function renderCompare() {
-    const grid = document.getElementById('compareGrid');
+  function renderCompareCard(key, p) {
+    const t = tr();
     const tc = TERM_COLORS[state.mode];
     const isLite = state.perf === 'lite';
+    const pal = p[state.mode];
+    const acc = ACCENTS[p.defaultAccent];
+    const accMain = state.mode === 'dark' ? acc.dark : acc.light;
+    const accSoft = state.mode === 'dark' ? acc.softDark : acc.softLight;
+    const rad = radiusSet(p.defaultRadius);
+    const shadow = isLite ? 'none' : (state.mode === 'dark' ? '0 8px 20px rgba(0,0,0,0.38)' : '0 8px 18px rgba(15,23,42,0.09)');
+    const active = key === state.preset ? 'active-card' : '';
 
-    grid.innerHTML = Object.entries(PRESETS).map(([key, p]) => {
-      const pal = p[state.mode];
-      const acc = ACCENTS[p.defaultAccent];
-      const accMain = state.mode === 'dark' ? acc.dark : acc.light;
-      const accSoft = state.mode === 'dark' ? acc.softDark : acc.softLight;
-      const rad = radiusSet(p.defaultRadius);
-      const shadow = isLite ? 'none' : (state.mode === 'dark' ? '0 8px 20px rgba(0,0,0,0.38)' : '0 8px 18px rgba(15,23,42,0.09)');
-      const active = key === state.preset ? 'active-card' : '';
-
-      return `
-        <article class="compare-card ${active}" style="
-          --c-desk:${pal.desk}; --c-panel:${pal.panel}; --c-win:${pal.window};
-          --c-side:${pal.sidebar}; --c-surf:${pal.surface}; --c-border:${pal.border};
-          --c-bsub:${pal.borderSubtle}; --c-text:${pal.text}; --c-sec:${pal.textSec};
-          --c-muted:${pal.textMuted}; --c-acc:${accMain}; --c-accsolid:${acc.solid};
-          --c-accsoft:${accSoft}; --c-rw:${rad.win}px; --c-rc:${rad.card}px; --c-shadow:${shadow};
-        ">
-          <div class="cmp-head">
-            <div>
-              <h3 class="cmp-title">${p.name}</h3>
-              <p class="cmp-sub">${p.tagline}</p>
-            </div>
-            <span class="cmp-tag">${p.defaultRadius}px · ${acc.name}</span>
+    return `
+      <article class="compare-card ${active}" style="
+        --c-desk:${pal.desk}; --c-panel:${pal.panel}; --c-win:${pal.window};
+        --c-side:${pal.sidebar}; --c-surf:${pal.surface}; --c-border:${pal.border};
+        --c-bsub:${pal.borderSubtle}; --c-text:${pal.text}; --c-sec:${pal.textSec};
+        --c-muted:${pal.textMuted}; --c-acc:${accMain}; --c-accsolid:${acc.solid};
+        --c-accsoft:${accSoft}; --c-rw:${rad.win}px; --c-rc:${rad.card}px; --c-shadow:${shadow};
+      ">
+        <div class="cmp-head">
+          <div>
+            <h3 class="cmp-title">${p.name}</h3>
+            <p class="cmp-sub">${t.taglines[key] || ''}</p>
           </div>
-          <div class="cmp-stage">
-            <div class="cmp-panel">
-              <span>Сб 19 гру · 15:45</span>
-              <span style="color:var(--c-muted);font-weight:500">+4° · ● Є світло · UK</span>
+          <span class="cmp-tag">win ${p.defaultRadius}px · ${acc.name}</span>
+        </div>
+        <div class="cmp-stage">
+          <div class="cmp-panel">
+            <span>Tue Dec 22 · 12:30</span>
+            <span style="color:var(--c-muted);font-weight:500">+18° · EN · 84%</span>
+          </div>
+          <div class="cmp-win cmp-files">
+            <div class="cmp-side">
+              <div>${t.sideHome}</div>
+              <div class="act">Apps</div>
+              <div>${t.sideDownloads}</div>
+              <div>${t.sideTrash}</div>
             </div>
-            <div class="cmp-win cmp-files">
-              <div class="cmp-side">
-                <div>Дом</div>
-                <div class="act">Apps</div>
-                <div>Загрузки</div>
-                <div>Корзина</div>
-              </div>
-              <div class="cmp-folders">
-                <div class="cmp-folder-tile sel">${folderSvg(acc.solid, accMain, rad.folderRx, 28)}<span>eva</span></div>
-                <div class="cmp-folder-tile">${folderSvg(acc.solid, accMain, rad.folderRx, 28)}<span>gtk4</span></div>
-                <div class="cmp-folder-tile">${folderSvg(acc.solid, accMain, rad.folderRx, 28)}<span>icons</span></div>
-              </div>
+            <div class="cmp-folders">
+              <div class="cmp-folder-tile sel">${folderSvg(acc.solid, accMain, rad.folderRx, 28)}<span>eva</span></div>
+              <div class="cmp-folder-tile">${folderSvg(acc.solid, accMain, rad.folderRx, 28)}<span>gtk4</span></div>
+              <div class="cmp-folder-tile">${folderSvg(acc.solid, accMain, rad.folderRx, 28)}<span>icons</span></div>
             </div>
-            <div class="cmp-qs">
-              <div class="cmp-pill on">Wi-Fi · Home</div>
-              <div class="cmp-pill">Bluetooth</div>
-            </div>
-            <div class="cmp-win cmp-term"><span style="color:${tc.green}">eva@fedora</span> <span style="color:${tc.blue}">~</span> ❯ eva-theme build
+          </div>
+          <div class="cmp-qs">
+            <div class="cmp-pill on">Wi-Fi · Home</div>
+            <div class="cmp-pill">Bluetooth</div>
+          </div>
+          <div class="cmp-win cmp-term"><span style="color:${tc.green}">user@gnome</span> <span style="color:${tc.blue}">~</span> ❯ eva-theme apply
 <span style="color:${tc.cyan}">▸</span> preset: <strong>${key}</strong>
-<span style="color:${tc.green}">✓</span> gtk4 · shell · omawrite</div>
-            <div class="cmp-oma">
-              <strong># ${p.name}</strong> — единая палитра для GTK4, Shell и <span style="color:${tc.violet};font-family:var(--font-mono)">omawrite</span>.
-            </div>
-            <div class="cmp-swatches">
-              <span class="cmp-sw" style="background:${pal.window}" title="${pal.window}"></span>
-              <span class="cmp-sw" style="background:${pal.sidebar}" title="${pal.sidebar}"></span>
-              <span class="cmp-sw" style="background:${pal.surface}" title="${pal.surface}"></span>
-              <span class="cmp-sw" style="background:${pal.border}" title="${pal.border}"></span>
-              <span class="cmp-sw" style="background:${acc.solid}" title="${acc.solid}"></span>
-              <span class="cmp-sw" style="background:${tc.violet}" title="${tc.violet}"></span>
-              <span class="cmp-sw" style="background:${tc.cyan}" title="${tc.cyan}"></span>
-            </div>
+<span style="color:${tc.green}">✓</span> win ${p.defaultRadius}px · card ${rad.card}px · ctrl ${rad.ctrl}px</div>
+          <div class="cmp-oma">
+            <strong># ${p.name}</strong> — ${t.cmpNote}
           </div>
-          <div class="cmp-foot">
-            <button class="cmp-open-btn" type="button" data-pick-preset="${key}">Открыть на рабочем столе</button>
+          <div class="cmp-swatches">
+            <span class="cmp-sw" style="background:${pal.window}" title="${pal.window}"></span>
+            <span class="cmp-sw" style="background:${pal.sidebar}" title="${pal.sidebar}"></span>
+            <span class="cmp-sw" style="background:${pal.surface}" title="${pal.surface}"></span>
+            <span class="cmp-sw" style="background:${pal.border}" title="${pal.border}"></span>
+            <span class="cmp-sw" style="background:${acc.solid}" title="${acc.solid}"></span>
+            <span class="cmp-sw" style="background:${tc.violet}" title="${tc.violet}"></span>
+            <span class="cmp-sw" style="background:${tc.cyan}" title="${tc.cyan}"></span>
           </div>
-        </article>
-      `;
-    }).join('');
+        </div>
+        <div class="cmp-foot">
+          <button class="cmp-open-btn" type="button" data-pick-preset="${key}">${t.openOnDesktop}</button>
+        </div>
+      </article>
+    `;
+  }
 
-    grid.querySelectorAll('[data-pick-preset]').forEach(btn => {
+  function renderCompare() {
+    const t = tr();
+    const container = document.getElementById('compareRoot');
+    const evaCards = Object.entries(PRESETS).filter(([, p]) => p.group === 'eva').map(([k, p]) => renderCompareCard(k, p)).join('');
+    const osCards = Object.entries(PRESETS).filter(([, p]) => p.group === 'os').map(([k, p]) => renderCompareCard(k, p)).join('');
+
+    container.innerHTML = `
+      <div class="compare-section">
+        <h2 class="compare-section-title">${t.cmpEvaTitle} <span>3</span></h2>
+        <div class="compare-grid cols-3">${evaCards}</div>
+      </div>
+      <div class="compare-section">
+        <h2 class="compare-section-title">${t.cmpOsTitle} <span>4</span></h2>
+        <div class="compare-grid cols-2">${osCards}</div>
+      </div>
+    `;
+
+    container.querySelectorAll('[data-pick-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.pickPreset;
+        const p = PRESETS[key];
         state.preset = key;
-        state.radius = PRESETS[key].defaultRadius;
-        state.accent = PRESETS[key].defaultAccent;
+        state.radius = p.defaultRadius;
+        state.accent = p.defaultAccent;
+        const match = findMatchingBundle();
+        state.selectedBundle = match ? match.id : key;
         state.view = 'desktop';
         applyTheme();
       });
     });
   }
 
+  // Live Studio detection
+  const STUDIO_TOKEN = document.querySelector('meta[name="eva-studio-token"]')?.content || '';
+
   // Controls wiring
   document.querySelectorAll('[data-view]').forEach(btn => {
     btn.addEventListener('click', () => { state.view = btn.dataset.view; applyTheme(); });
   });
-  document.querySelectorAll('[data-preset]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.preset;
-      state.preset = key;
-      state.radius = PRESETS[key].defaultRadius;
-      state.accent = PRESETS[key].defaultAccent;
-      applyTheme();
-    });
-  });
   document.querySelectorAll('[data-mode]').forEach(btn => {
     btn.addEventListener('click', () => { state.mode = btn.dataset.mode; applyTheme(); });
   });
+  document.querySelectorAll('[data-ui-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.uiLang;
+      if (!['en', 'uk', 'ru'].includes(next)) return;
+      state.uiLang = next;
+      try { localStorage.setItem('eva-studio-lang', next); } catch {}
+      applyTheme();
+      if (STUDIO_TOKEN) {
+        fetch('/api/language', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Eva-Studio-Token': STUDIO_TOKEN,
+          },
+          body: JSON.stringify({ language: next }),
+        }).catch(() => {});
+      }
+    });
+  });
   document.querySelectorAll('[data-radius]').forEach(btn => {
-    btn.addEventListener('click', () => { state.radius = Number(btn.dataset.radius); applyTheme(); });
+    btn.addEventListener('click', () => {
+      state.radius = Number(btn.dataset.radius);
+      const match = findMatchingBundle();
+      if (match) state.selectedBundle = match.id;
+      applyTheme();
+    });
   });
   document.querySelectorAll('[data-perf]').forEach(btn => {
-    btn.addEventListener('click', () => { state.perf = btn.dataset.perf; applyTheme(); });
+    btn.addEventListener('click', () => {
+      state.perf = btn.dataset.perf;
+      const match = findMatchingBundle();
+      if (match) state.selectedBundle = match.id;
+      applyTheme();
+    });
   });
   document.querySelectorAll('[data-accent]').forEach(btn => {
-    btn.addEventListener('click', () => { state.accent = btn.dataset.accent; applyTheme(); });
+    btn.addEventListener('click', () => {
+      state.accent = btn.dataset.accent;
+      const match = findMatchingBundle();
+      if (match) state.selectedBundle = match.id;
+      applyTheme();
+    });
   });
 
-  // Quick Settings interactions
+  // Preset dropdown & reset
+  ddTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeInfoPopover();
+    const isOpen = presetDropdown.classList.toggle('open');
+    ddTrigger.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.getElementById('bundleResetBtn').addEventListener('click', () => applyBundle(state.selectedBundle));
+
+  // Info buttons
+  document.querySelectorAll('[data-info]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeDropdown();
+      openInfoPopover(btn.dataset.info, btn);
+    });
+  });
+
+  // Close popovers on outside click / Escape
+  document.addEventListener('click', (e) => {
+    if (!presetDropdown.contains(e.target)) closeDropdown();
+    if (!infoPopover.contains(e.target) && !e.target.closest('[data-info]')) closeInfoPopover();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDropdown();
+      closeInfoPopover();
+      return;
+    }
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.shiftKey && (e.key === 'T' || e.key === 'Е' || e.key === 't' || e.key === 'е')) {
+      state.mode = state.mode === 'dark' ? 'light' : 'dark';
+      applyTheme();
+    }
+  });
+
+  // Quick Settings & mock keyboard layout interactions
   document.getElementById('trayTrigger').addEventListener('click', () => {
     state.qsOpen = !state.qsOpen;
     applyTheme();
@@ -2078,6 +3824,11 @@
     state.mode = state.mode === 'dark' ? 'light' : 'dark';
     applyTheme();
   });
+  document.getElementById('lngToggleBtn').addEventListener('click', () => {
+    const order = ['EN', 'UK', 'RU'];
+    state.mockLayout = order[(order.indexOf(state.mockLayout) + 1) % order.length];
+    applyTheme();
+  });
   document.querySelectorAll('[data-qs-toggle]').forEach(btn => {
     btn.addEventListener('click', () => btn.classList.toggle('on'));
   });
@@ -2085,59 +3836,32 @@
     sw.addEventListener('click', () => sw.classList.toggle('on'));
   });
 
-  // Keyboard shortcut: Shift+T toggles Dark / Light
-  window.addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-    if (tag === 'input' || tag === 'textarea') return;
-    if (e.shiftKey && (e.key === 'T' || e.key === 'Е' || e.key === 't' || e.key === 'е')) {
-      state.mode = state.mode === 'dark' ? 'light' : 'dark';
-      applyTheme();
-    }
-  });
-
-  // Copy active config JSON
-  const copyBtn = document.getElementById('copyConfigBtn');
-  copyBtn.addEventListener('click', async () => {
-    const p = PRESETS[state.preset];
-    const acc = ACCENTS[state.accent];
-    const payload = {
-      project: 'EvaDesktop',
-      preset: state.preset,
-      presetName: p.name,
-      mode: state.mode,
-      radiusPx: state.radius,
-      perf: state.perf,
-      accent: state.accent,
-      accentSolid: acc.solid,
-      palette: {
-        dark: p.dark,
-        light: p.light
-      }
-    };
-    const json = JSON.stringify(payload, null, 2);
+  // Copy active CLI command
+  const copyCliBtn = document.getElementById('copyCliBtn');
+  copyCliBtn.addEventListener('click', async () => {
+    const cmd = buildCliCommand();
     try {
-      await navigator.clipboard.writeText(json);
+      await navigator.clipboard.writeText(cmd);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = json;
+      ta.value = cmd;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       ta.remove();
     }
-    const label = copyBtn.querySelector('span');
-    copyBtn.classList.add('copied');
-    label.textContent = 'Скопировано!';
+    const label = copyCliBtn.querySelector('span');
+    copyCliBtn.classList.add('copied');
+    label.textContent = tr().copied;
     setTimeout(() => {
-      copyBtn.classList.remove('copied');
-      label.textContent = 'Скопировать выбор';
+      copyCliBtn.classList.remove('copied');
+      label.textContent = tr().copyCli;
     }, 1400);
   });
 
   applyTheme();
 
   // Live Studio integration (active only when served by `eva-theme studio`)
-  const STUDIO_TOKEN = document.querySelector('meta[name="eva-studio-token"]')?.content || '';
   if (STUDIO_TOKEN) {
     document.body.classList.add('is-live');
     const liveBadge = document.getElementById('badgeLiveState');
@@ -2160,13 +3884,16 @@
     }
 
     function updateLiveBadge(active, mode) {
+      lastLiveActive = active || null;
+      lastLiveMode = mode || null;
       if (!liveBadge) return;
+      const t = tr();
       if (active && active.preset && active.accent !== undefined) {
-        liveBadge.textContent = `система: ${active.preset} · ${active.accent} · ${active.radius}px`;
+        liveBadge.textContent = `${t.liveSystemPrefix} ${active.preset} · ${active.accent} · ${active.radius}px`;
       } else {
-        liveBadge.textContent = 'система: Adwaita';
+        liveBadge.textContent = t.liveSystemAdwaita;
       }
-      if (mode) liveBadge.title = `Режим системы: ${mode}`;
+      if (mode) liveBadge.title = `${t.liveModeTitle} ${mode}`;
     }
 
     function disarmReset() {
@@ -2177,7 +3904,7 @@
       }
       if (resetBtn) {
         resetBtn.classList.remove('confirming');
-        resetBtn.querySelector('span').textContent = 'Откатить';
+        resetBtn.querySelector('span').textContent = tr().resetSystem;
       }
     }
 
@@ -2185,6 +3912,11 @@
       .then(res => res.json())
       .then(data => {
         if (!data || !data.ok) return;
+        if (data.language === 'en' || data.language === 'uk' || data.language === 'ru') {
+          state.uiLang = data.language;
+        } else if (data.language === 'auto') {
+          state.uiLang = resolveBrowserLang();
+        }
         if (data.mode === 'dark' || data.mode === 'light') {
           state.mode = data.mode;
         }
@@ -2192,14 +3924,24 @@
         if (a && typeof a === 'object') {
           if (a.preset && PRESETS[a.preset]) state.preset = a.preset;
           if (a.accent && ACCENTS[a.accent]) state.accent = a.accent;
-          if ([0, 3, 6, 10].includes(Number(a.radius))) state.radius = Number(a.radius);
+          let r = Number(a.radius);
+          if (a.radiusUnit !== 'window' && Object.prototype.hasOwnProperty.call(LEGACY_RADIUS_MAP, r)) {
+            r = LEGACY_RADIUS_MAP[r];
+          }
+          if (VALID_RADII.includes(r)) state.radius = r;
           if (a.perf === 'standard' || a.perf === 'lite') state.perf = a.perf;
+          const match = findMatchingBundle();
+          if (match) state.selectedBundle = match.id;
+          else if (PRESETS[state.preset]) state.selectedBundle = state.preset;
         }
-        applyTheme();
+        if (Array.isArray(data.targets)) {
+          liveTargets = data.targets;
+        }
         updateLiveBadge(data.active, data.mode);
+        applyTheme();
       })
       .catch(() => {
-        if (liveBadge) liveBadge.textContent = 'live: нет связи';
+        if (liveBadge) liveBadge.textContent = tr().liveOffline;
       });
 
     applyBtn.addEventListener('click', async () => {
@@ -2207,7 +3949,7 @@
       const label = applyBtn.querySelector('span');
       applyBtn.disabled = true;
       applyBtn.classList.remove('applied');
-      label.textContent = 'Применяю…';
+      label.textContent = tr().applying;
       try {
         const res = await fetch('/api/apply', {
           method: 'POST',
@@ -2227,17 +3969,21 @@
         if (!res.ok || !data.ok) {
           throw new Error(data.error || `HTTP ${res.status}`);
         }
+        if (Array.isArray(data.targets)) {
+          liveTargets = data.targets;
+          if (activeInfoKey === 'targets' && activeInfoBtn) openInfoPopover('targets', activeInfoBtn, true);
+        }
         updateLiveBadge(data.state, data.mode);
         applyBtn.classList.add('applied');
-        label.textContent = 'Применено!';
-        showToast(`Применено в системе: ${PRESETS[state.preset].name} · ${state.accent} · ${state.radius}px (открытые GTK-окна подхватят CSS после перезапуска)`);
+        label.textContent = tr().applied;
+        showToast(tr().toastApplied(PRESETS[state.preset].name, state.accent, state.radius));
         setTimeout(() => {
           applyBtn.classList.remove('applied');
-          label.textContent = 'Применить в системе';
+          label.textContent = tr().applySystem;
         }, 1800);
       } catch (err) {
-        label.textContent = 'Применить в системе';
-        showToast(`Ошибка применения: ${err.message}`, true);
+        label.textContent = tr().applySystem;
+        showToast(tr().toastApplyErr(err.message), true);
       } finally {
         applyBtn.disabled = false;
       }
@@ -2247,7 +3993,7 @@
       if (!resetArmed) {
         resetArmed = true;
         resetBtn.classList.add('confirming');
-        resetBtn.querySelector('span').textContent = 'Точно откатить?';
+        resetBtn.querySelector('span').textContent = tr().resetConfirm;
         resetTimer = setTimeout(disarmReset, 4000);
         return;
       }
@@ -2262,10 +4008,14 @@
         if (!res.ok || !data.ok) {
           throw new Error(data.error || `HTTP ${res.status}`);
         }
+        if (Array.isArray(data.targets)) {
+          liveTargets = data.targets;
+          if (activeInfoKey === 'targets' && activeInfoBtn) openInfoPopover('targets', activeInfoBtn, true);
+        }
         updateLiveBadge(null, data.mode);
-        showToast('Система откачена к заводской Adwaita');
+        showToast(tr().toastResetOk);
       } catch (err) {
-        showToast(`Ошибка отката: ${err.message}`, true);
+        showToast(tr().toastResetErr(err.message), true);
       } finally {
         resetBtn.disabled = false;
       }
