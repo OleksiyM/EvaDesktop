@@ -59,7 +59,7 @@ curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh
 To install a specific release version:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh | bash -s -- --version v1.0.0
+curl -fsSL https://raw.githubusercontent.com/OleksiyM/EvaDesktop/main/install.sh | bash -s -- --version v1.0.1
 ```
 
 ### Install from local checkout
@@ -166,14 +166,32 @@ gnome-extensions prefs eva-desktop@oleksiym.github.io
 
 ## Screenshots & Gallery
 
-Screenshots across form factors (compact/lite laptop, 1080p laptop, 4K display, Studio, and Preferences) are hosted on the [GitHub Pages gallery](https://oleksiym.github.io/EvaDesktop/#gallery).
+Explore the full gallery across form factors at [oleksiym.github.io/EvaDesktop/#gallery](https://oleksiym.github.io/EvaDesktop/#gallery).
 
-<!-- Enable once screenshots are placed under site/assets/gallery/:
-![Soft Eva Dark — 1080p Laptop](site/assets/gallery/laptop-standard-dark.png)
-![macOS + Lite + EvaDock — Compact Laptop](site/assets/gallery/compact-lite.png)
-![EvaDesktop Studio](site/assets/gallery/studio.png)
-![Extension Preferences](site/assets/gallery/prefs.png)
--->
+<table>
+  <tr>
+    <td><img src="site/assets/gallery/laptop-standard-dark.png" alt="EvaDesktop Dark — 1080p Laptop"></td>
+    <td><img src="site/assets/gallery/laptop-standard-light.png" alt="EvaDesktop Light — 1080p Laptop"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>1080p Laptop — Dark Mode (Files, Ptyxis, Quick Settings)</sub></td>
+    <td align="center"><sub>1080p Laptop — Light Mode (Files, Calendar, Extensions, Dark Shell)</sub></td>
+  </tr>
+  <tr>
+    <td><img src="site/assets/gallery/studio.png" alt="EvaDesktop Studio — Dark Mode"></td>
+    <td><img src="site/assets/gallery/studio-compare.png" alt="EvaDesktop Studio — Compare All 7 Palettes"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>EvaDesktop Studio — Interactive Configurator (Dark)</sub></td>
+    <td align="center"><sub>EvaDesktop Studio — Compare All 7 Palettes</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="site/assets/gallery/prefs.png" width="460" alt="EvaDesktop GNOME Shell extension preferences">
+  <br>
+  <sub>GNOME Shell Extension Preferences — Modules &amp; EN / UK / RU Language Selector</sub>
+</p>
 
 ## Verification & Security
 
@@ -183,11 +201,11 @@ To verify a downloaded archive manually:
 
 ```bash
 sha256sum --check SHA256SUMS
-gh attestation verify eva-desktop-1.0.0.tar.gz \
-  --bundle eva-desktop-1.0.0.tar.gz.sigstore.json \
+gh attestation verify eva-desktop-1.0.1.tar.gz \
+  --bundle eva-desktop-1.0.1.tar.gz.sigstore.json \
   --repo OleksiyM/EvaDesktop \
   --signer-workflow OleksiyM/EvaDesktop/.github/workflows/release.yml \
-  --source-ref refs/tags/v1.0.0 \
+  --source-ref refs/tags/v1.0.1 \
   --cert-oidc-issuer https://token.actions.githubusercontent.com \
   --deny-self-hosted-runners \
   --predicate-type https://slsa.dev/provenance/v1

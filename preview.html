@@ -319,9 +319,9 @@
     font-weight: 600;
     padding: 1px 6px;
     border-radius: 99px;
-    background: rgba(251, 188, 4, 0.16);
-    border: 1px solid rgba(251, 188, 4, 0.45);
-    color: var(--c-amber-hi);
+    background: color-mix(in srgb, var(--t-amber) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--t-amber) 42%, transparent);
+    color: var(--t-amber);
   }
   .bundle-reset-btn {
     border: none;
@@ -477,7 +477,7 @@
     flex-shrink: 0;
   }
   .info-popover.wide {
-    width: min(460px, calc(100vw - 24px));
+    width: min(540px, calc(100vw - 24px));
   }
   .tgt-row-name {
     display: flex;
@@ -494,10 +494,10 @@
     flex-shrink: 0;
     background: var(--studio-muted);
   }
-  .tgt-dot.active { background: var(--c-green-hi); }
+  .tgt-dot.active { background: var(--t-green); }
   .tgt-dot.inactive { background: var(--studio-muted); opacity: 0.6; }
   .tgt-dot.skipped,
-  .tgt-dot.external { background: var(--c-amber-hi); }
+  .tgt-dot.external { background: var(--t-amber); }
   .tgt-detail {
     color: var(--studio-text);
     font-size: 11px;
@@ -508,7 +508,7 @@
     font-size: 10px;
     color: var(--studio-muted);
     margin-top: 2px;
-    word-break: break-all;
+    overflow-wrap: anywhere;
   }
   .info-pop-foot {
     margin-top: 10px;
@@ -772,9 +772,9 @@
     font-weight: 600;
     padding: 1px 6px;
     border-radius: 99px;
-    background: rgba(251, 188, 4, 0.14);
-    border: 1px solid rgba(251, 188, 4, 0.42);
-    color: var(--c-amber-hi);
+    background: color-mix(in srgb, var(--t-amber) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--t-amber) 42%, transparent);
+    color: var(--t-amber);
   }
   .rad-detail-sub {
     font-family: var(--font-mono);
@@ -1206,7 +1206,7 @@
     grid-row: 1 / span 2;
     min-height: 495px;
     display: grid;
-    grid-template-columns: 168px 1fr;
+    grid-template-columns: 144px 1fr;
   }
   .files-sidebar {
     background: var(--bg-sidebar);
@@ -1292,10 +1292,13 @@
     color: var(--text-muted);
     min-width: 0;
     overflow: hidden;
+    white-space: nowrap;
   }
   .breadcrumb .cur {
     color: var(--text);
     font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .nav-group {
     display: flex;
@@ -1321,10 +1324,10 @@
 
   .files-grid {
     flex: 1;
-    padding: 16px;
+    padding: 12px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 8px;
     align-content: start;
   }
   .file-tile {
@@ -1350,7 +1353,10 @@
     font-size: 11.5px;
     color: var(--text);
     line-height: 1.25;
-    word-break: break-word;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .file-tile.selected .file-name {
     color: var(--accent);
@@ -1380,6 +1386,18 @@
     background: var(--bg-window);
     user-select: text;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .term-body::-webkit-scrollbar {
+    height: 6px;
+  }
+  .term-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .term-body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 99px;
   }
   .term-line { white-space: pre; }
   .t-prompt { color: var(--t-green); font-weight: 600; }
@@ -2349,7 +2367,7 @@
     'soft-eva': {
       name: 'Soft Eva',
       group: 'eva',
-      source: 'Slate-indigo (#1b1c22)',
+      source: 'Slate-indigo',
       defaultRadius: 12,
       defaultAccent: 'violet',
       dark: {
@@ -2372,7 +2390,7 @@
     'crisp-graphite': {
       name: 'Crisp Graphite',
       group: 'eva',
-      source: 'Graphite neutral (#1c1c1f)',
+      source: 'Graphite neutral',
       defaultRadius: 8,
       defaultAccent: 'blue',
       dark: {
@@ -2395,7 +2413,7 @@
     'obsidian-sharp': {
       name: 'Obsidian Sharp',
       group: 'eva',
-      source: 'Deep obsidian (#141414)',
+      source: 'Deep obsidian',
       defaultRadius: 5,
       defaultAccent: 'cyan',
       dark: {
@@ -2418,7 +2436,7 @@
     'adwaita-modern': {
       name: 'Adwaita Modern',
       group: 'os',
-      source: 'libadwaita 1.9 (#222226)',
+      source: 'libadwaita 1.9',
       defaultRadius: 15,
       defaultAccent: 'blue',
       dark: {
@@ -2441,7 +2459,7 @@
     'adwaita-classic': {
       name: 'Adwaita Classic',
       group: 'os',
-      source: 'libadwaita 1.5 (#242424)',
+      source: 'libadwaita 1.5',
       defaultRadius: 12,
       defaultAccent: 'blue',
       dark: {
@@ -2464,7 +2482,7 @@
     'macos-dark': {
       name: 'macOS',
       group: 'os',
-      source: 'macOS AppKit (#1e1e1e)',
+      source: 'macOS AppKit',
       defaultRadius: 20,
       defaultAccent: 'blue',
       dark: {
@@ -2487,7 +2505,7 @@
     'windows-11': {
       name: 'Windows 11',
       group: 'os',
-      source: 'Fluent 2 WinUI 3 (#202020)',
+      source: 'Fluent 2 WinUI 3',
       defaultRadius: 8,
       defaultAccent: 'blue',
       dark: {
@@ -2516,7 +2534,7 @@
     { id: 'lite-fast',       group: 'eva', labelKey: 'liteBundle', label: 'Lite (Fast)', preset: 'crisp-graphite', radius: 0, accent: 'blue', perf: 'lite' },
     { id: 'adwaita-modern',  group: 'os',  label: 'GNOME / Adwaita 1.9',      preset: 'adwaita-modern',  radius: 15, accent: 'blue',   perf: 'standard' },
     { id: 'adwaita-classic', group: 'os',  label: 'GNOME / Adwaita Classic',  preset: 'adwaita-classic', radius: 12, accent: 'blue',   perf: 'standard' },
-    { id: 'macos-dark',      group: 'os',  label: 'macOS',                    preset: 'macos-dark',      radius: 20, accent: 'blue',   perf: 'standard' },
+    { id: 'macos-dark',      group: 'os',  label: 'macOS 27',                 preset: 'macos-dark',      radius: 20, accent: 'blue',   perf: 'standard' },
     { id: 'windows-11',      group: 'os',  label: 'Windows 11',               preset: 'windows-11',      radius: 8,  accent: 'blue',   perf: 'standard' }
   ];
 
@@ -2601,7 +2619,7 @@
         10: 'macOS 15 (Sequoia)',
         12: 'Adwaita Classic (1.0–1.5) · Soft Eva',
         15: 'Adwaita Modern (libadwaita 1.6–1.9)',
-        20: 'macOS (20px soft corners)'
+        20: 'macOS 27 (20px soft corners)'
       },
       taglines: {
         'soft-eva': 'Balanced slate-indigo with subtle warmth',
@@ -2609,7 +2627,7 @@
         'obsidian-sharp': 'Deep neutral dark with crisp edges',
         'adwaita-modern': 'Modern GNOME (libadwaita 1.6–1.9, cool slate)',
         'adwaita-classic': 'Classic GNOME (libadwaita 1.0–1.5, neutral gray)',
-        'macos-dark': 'Apple graphite (NSColor #1e1e1e, soft 20px corners)',
+        'macos-dark': 'Apple AppKit neutral (soft 20px corners)',
         'windows-11': 'Fluent 2 / Mica (layered surfaces, crisp 8px corners)'
       },
       info: {
@@ -2623,7 +2641,7 @@
             ['Lite (Fast)', 'Graphite, 0px, Blue, zero shadows &amp; transitions'],
             ['Adwaita 1.9', 'Modern GNOME / libadwaita (15px)'],
             ['Adwaita Classic', 'Neutral gray GNOME (12px)'],
-            ['macOS', 'NSColor #1e1e1e + soft 20px corners'],
+            ['macOS 27', 'NSColor #1e1e1e + soft 20px corners'],
             ['Windows 11', 'Fluent 2 / Mica base #202020 + 8px']
           ]
         },
@@ -2650,7 +2668,7 @@
             ['10px', 'macOS 15 (Sequoia)'],
             ['12px', 'Adwaita Classic (1.0–1.5) · Soft Eva'],
             ['15px', 'Adwaita Modern (libadwaita 1.6–1.9)'],
-            ['20px', 'Soft modern corners (experimental in GTK4)']
+            ['20px', 'macOS 27 soft corners (experimental in GTK4)']
           ]
         },
         perf: {
@@ -2786,7 +2804,7 @@
         10: 'macOS 15 (Sequoia)',
         12: 'Adwaita Classic (1.0–1.5) · Soft Eva',
         15: 'Adwaita Modern (libadwaita 1.6–1.9)',
-        20: 'macOS (м’які кути 20px)'
+        20: 'macOS 27 (м’які кути 20px)'
       },
       taglines: {
         'soft-eva': 'Збалансований слейт-індиго з м’якою теплотою',
@@ -2794,7 +2812,7 @@
         'obsidian-sharp': 'Глибокий темний з гострими гранями',
         'adwaita-modern': 'Сучасний GNOME (libadwaita 1.6–1.9, холодний слейт)',
         'adwaita-classic': 'Класичний GNOME (libadwaita 1.0–1.5, нейтральний сірий)',
-        'macos-dark': 'Графіт Apple (NSColor #1e1e1e, м’які кути 20px)',
+        'macos-dark': 'Нейтральний Apple AppKit (м’які кути 20px)',
         'windows-11': 'Fluent 2 / Mica (шаруваті поверхні, кути 8px)'
       },
       info: {
@@ -2808,7 +2826,7 @@
             ['Легкий (Lite)', 'Графіт, 0px, Blue, без тіней і анімацій'],
             ['Adwaita 1.9', 'Сучасний GNOME / libadwaita (15px)'],
             ['Adwaita Classic', 'Нейтральний сірий GNOME (12px)'],
-            ['macOS', 'NSColor #1e1e1e + м’які кути 20px'],
+            ['macOS 27', 'NSColor #1e1e1e + м’які кути 20px'],
             ['Windows 11', 'Fluent 2 / Mica база #202020 + 8px']
           ]
         },
@@ -2835,7 +2853,7 @@
             ['10px', 'macOS 15 (Sequoia)'],
             ['12px', 'Adwaita Classic (1.0–1.5) · Soft Eva'],
             ['15px', 'Adwaita Modern (libadwaita 1.6–1.9)'],
-            ['20px', 'М’які сучасні кути (експериментально в GTK4)']
+            ['20px', 'М’які кути macOS 27 (експериментально в GTK4)']
           ]
         },
         perf: {
@@ -2971,7 +2989,7 @@
         10: 'macOS 15 (Sequoia)',
         12: 'Adwaita Classic (1.0–1.5) · Soft Eva',
         15: 'Adwaita Modern (libadwaita 1.6–1.9)',
-        20: 'macOS (мягкие углы 20px)'
+        20: 'macOS 27 (мягкие углы 20px)'
       },
       taglines: {
         'soft-eva': 'Сбалансированный слейт-индиго с мягкой теплотой',
@@ -2979,7 +2997,7 @@
         'obsidian-sharp': 'Глубокий тёмный с острыми гранями',
         'adwaita-modern': 'Современный GNOME (libadwaita 1.6–1.9, холодный слейт)',
         'adwaita-classic': 'Классический GNOME (libadwaita 1.0–1.5, нейтральный серый)',
-        'macos-dark': 'Графит Apple (NSColor #1e1e1e, мягкие углы 20px)',
+        'macos-dark': 'Нейтральный Apple AppKit (мягкие углы 20px)',
         'windows-11': 'Fluent 2 / Mica (слоистые поверхности, углы 8px)'
       },
       info: {
@@ -2993,7 +3011,7 @@
             ['Лёгкий (Lite)', 'Графит, 0px, Blue, без теней и анимаций'],
             ['Adwaita 1.9', 'Современный GNOME / libadwaita (15px)'],
             ['Adwaita Classic', 'Нейтральный серый GNOME (12px)'],
-            ['macOS', 'NSColor #1e1e1e + мягкие углы 20px'],
+            ['macOS 27', 'NSColor #1e1e1e + мягкие углы 20px'],
             ['Windows 11', 'Fluent 2 / Mica база #202020 + 8px']
           ]
         },
@@ -3020,7 +3038,7 @@
             ['10px', 'macOS 15 (Sequoia)'],
             ['12px', 'Adwaita Classic (1.0–1.5) · Soft Eva'],
             ['15px', 'Adwaita Modern (libadwaita 1.6–1.9)'],
-            ['20px', 'Мягкие современные углы (экспериментально в GTK4)']
+            ['20px', 'Мягкие углы macOS 27 (экспериментально в GTK4)']
           ]
         },
         perf: {
@@ -3452,6 +3470,7 @@
     const rad = radiusSet(state.radius);
     const isLite = state.perf === 'lite';
 
+    root.style.colorScheme = state.mode;
     root.style.setProperty('--studio-bg', pal.studioBg);
     root.style.setProperty('--studio-bar', pal.studioBar);
     root.style.setProperty('--studio-border', pal.studioBorder);
@@ -3547,7 +3566,7 @@
     const perfBadge = document.getElementById('badgePerf');
     perfBadge.textContent = isLite ? t.perfBadgeLite : t.perfBadgeStd;
     perfBadge.classList.toggle('perf-lite', isLite);
-    document.getElementById('badgeSource').textContent = `base: ${p.source}`;
+    document.getElementById('badgeSource').textContent = `base: ${p.source} (${pal.window})`;
     document.getElementById('termCmd').textContent = cliCmd;
     document.getElementById('termPerfLine').textContent = isLite ? t.termPerfLite : t.termPerfStd;
 
@@ -3560,7 +3579,7 @@
     filesGrid.innerHTML = FILES.map((f, i) => `
       <div class="file-tile ${f.selected ? 'selected' : ''}" data-file-idx="${i}">
         ${f.type === 'folder' ? folderSvg(acc.solid, accColor, rad.folderRx) : fileSvg(f.type, Math.max(rad.folderRx, 1))}
-        <span class="file-name">${f.name}</span>
+        <span class="file-name" title="${f.name}">${f.name}</span>
       </div>
     `).join('');
 
